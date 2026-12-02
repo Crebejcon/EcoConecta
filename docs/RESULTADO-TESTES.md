@@ -57,3 +57,11 @@ Teste funcional com usuário de teste e admin:
 - administrador alterou para `Em análise`;
 - trigger criou uma notificação;
 - transação revertida integralmente ao final.
+
+
+## Integração contínua
+
+A execução GitHub Actions **Quality checks**, run #6, terminou com sucesso no commit mais recente validado:
+- verificação sintática de `app.js` com `node --check`;
+- verificação de IDs duplicados e seletores JavaScript sem elemento correspondente;
+- confirmação de presença dos elementos e arquivos essenciais.
