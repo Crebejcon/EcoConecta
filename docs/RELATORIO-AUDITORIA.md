@@ -183,3 +183,16 @@ O schema `private` está protegido por privilégios de schema no banco, mas a li
 
 
 - **Proteção contra autoelevação:** tentativa de usuário comum alterar o próprio papel para `admin` foi rejeitada pela política RLS (`WITH CHECK`), com erro de violação de política. O usuário de teste foi removido após a verificação.
+
+
+## 11. Correção adicional de privilégio mínimo
+
+Uma segunda inspeção dos grants SQL revelou privilégios de tabela excessivos para `anon` e `authenticated` (a RLS já bloqueava várias operações, mas a camada de privilégios também precisava ser reduzida). A migração `202612020004_enforce_least_privilege_table_grants` revogou grants amplos e concedeu apenas operações necessárias por tabela/coluna. Também restringiu a criação de eletrônicos para que usuários não possam escolher o status inicial: novos registros entram como `Recebido`.
+
+A verificação confirmou que:
+- anon não possui SELECT em perfis nem INSERT em eletrônicos;
+- authenticated não pode inserir perfis, alterar papel, definir status no INSERT ou editar conteúdo de notificações;
+- authenticated só pode atualizar a coluna status de eletrônicos (a política RLS continua exigindo administrador);
+- o fluxo usuário → registro → atualização pelo admin → notificação automática passou no teste transacional.
+
+O frontend também passou a acrescentar `noreferrer` aos links externos abertos em nova aba.
