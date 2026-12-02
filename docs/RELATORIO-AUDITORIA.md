@@ -86,8 +86,7 @@ Pontos a revisar:
 - Uso de `rel="noopener"` em links externos com `target="_blank"`.
 
 ### Melhorias necessárias
-- Validar protocolo de URLs de mapas antes de inserir links clicáveis; aceitar apenas `https:` e, se houver necessidade real, `http:`.
-- Remover espaço inicial da opção de estado “funcionando” no formulário.
+- Fixar uma versão específica do SDK Supabase no CDN em vez de usar o alias flutuante `@2`; avaliar integridade/subresource integrity ou empacotamento.
 - Tratar erros de rede e de autenticação com mensagens amigáveis e sem expor detalhes internos.
 - Implementar fluxo de recuperação de senha e confirmação/reenvio de e-mail.
 - Implementar exclusão de conta e solicitação de exclusão de dados, com procedimento seguro no backend.
@@ -95,6 +94,14 @@ Pontos a revisar:
 - Fixar uma versão específica do SDK Supabase no CDN em vez de usar o alias flutuante `@2`; avaliar integridade/subresource integrity ou empacotamento.
 - Considerar proteção contra abuso, rate limiting e monitoramento.
 - Incluir testes automatizados de fluxos essenciais.
+
+
+## 5.1 Correções já aplicadas na branch de preparação
+
+- Os links de localização agora passam por validação de protocolo e somente são renderizados quando usam `http:` ou `https:`; isso reduz o risco de links com esquemas executáveis.
+- A opção de estado do eletrônico foi normalizada para “Funcionando”, removendo o espaço inicial.
+
+Essas alterações estão somente na branch `commercial-readiness` e na PR de documentação/correções. Não foram publicadas na branch principal nem no site de produção. Ainda precisam passar por testes de navegador e homologação antes de merge.
 
 ## 6. Conteúdo e dados operacionais
 
