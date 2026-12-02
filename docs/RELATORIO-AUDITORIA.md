@@ -26,7 +26,7 @@ O projeto Supabase respondeu com estado `ACTIVE_HEALTHY`. Foram identificadas op
 
 ## 3. Alertas confirmados no Supabase
 
-### 3.1 Funções SECURITY DEFINER expostas — prioridade alta
+### 3.1 Funções SECURITY DEFINER expostas — corrigido na branch de preparação e no banco
 
 O linter identificou três funções executáveis por `anon`, `authenticated` e `PUBLIC`:
 - `public.handle_new_user()`
@@ -38,26 +38,28 @@ As definições inspecionadas usam `SET search_path TO ''` e referências qualif
 - `handle_new_user` e `notify_electronics_status` são funções de trigger. Avaliar e restringir execução direta via API, preservando a execução pelo mecanismo de triggers.
 - `is_admin` é chamada pelas políticas RLS. Não revogar sua execução indiscriminadamente: isso pode quebrar leituras e operações administrativas. O desenho ideal deve separar políticas públicas de políticas autenticadas e manter a checagem administrativa protegida contra recursão de RLS.
 
-**Ação:** pendente de correção controlada e reteste. Nenhuma permissão foi alterada durante esta auditoria.
+**Correção aplicada:** as três funções foram movidas para o schema `private`, que não deve ser exposto pela API; execução direta foi revogada para `anon` e `PUBLIC`. A função `private.is_admin()` permanece executável apenas por `authenticated`, pois as políticas RLS dependem dela. As políticas foram separadas por papel e a consulta administrativa simulada para o usuário administrador retornou `true`. O teste de leitura anônima de pontos ativos também executou sem erro. O linter deixou de reportar as funções; permanece apenas o alerta de proteção contra senhas vazadas.
 
-### 3.2 Proteção contra senhas vazadas desativada — prioridade alta
+### 3.2 Proteção contra senhas vazadas desativada — pendente de configuração no painel
 
-O Supabase reportou que a proteção de senhas comprometidas está desativada. Habilitar a proteção no painel de autenticação, revisar política de senha e testar cadastro/login.
+O Supabase reportou que a proteção de senhas comprometidas está desativada. Habilitar a proteção em Authentication → Settings → Password / Password Security (a nomenclatura pode variar no painel), ativando leaked password protection. Revisar política de senha e testar cadastro/login. A integração de ferramentas disponível nesta sessão não oferece alteração dessa configuração de Auth; ela permanece como uma ação no Dashboard.
 
-### 3.3 Políticas permissivas duplicadas — prioridade média
+### 3.3 Políticas permissivas duplicadas — corrigido
 
-A tabela `collection_points` tem políticas permissivas sobrepostas para leitura. Consolidar políticas sem bloquear:
+A tabela `collection_points` tem políticas permissivas sobrepostas para leitura. As políticas foram divididas por papel: usuários anônimos consultam somente pontos ativos; usuários autenticados consultam pontos ativos ou, se administradores, os demais pontos. Inserção, alteração e exclusão de pontos foram limitadas a administradores autenticados. O alerta de políticas duplicadas desapareceu no linter. O comportamento deve continuar sendo testado no navegador.
+
+Objetivos preservados:
 - leitura pública apenas dos pontos ativos;
 - acesso administrativo necessário para gerenciar pontos;
 - proteção de inserção, alteração e exclusão para usuários comuns.
 
-### 3.4 Índices ausentes em chaves estrangeiras — prioridade média/baixa
+### 3.4 Índices ausentes em chaves estrangeiras — corrigido
 
 Não foram encontrados índices para:
 - `electronics.user_id`
 - `notifications.user_id`
 
-Criar índices após validar o plano de consulta e aplicar a alteração por migração versionada.
+Criados os índices `electronics_user_id_idx` e `notifications_user_id_idx`.
 
 ## 4. Revisão de RLS e autorização
 
@@ -88,7 +90,7 @@ Pontos a revisar:
 ### Melhorias necessárias
 - Fixar uma versão específica do SDK Supabase no CDN em vez de usar o alias flutuante `@2`; avaliar integridade/subresource integrity ou empacotamento.
 - Tratar erros de rede e de autenticação com mensagens amigáveis e sem expor detalhes internos.
-- Implementar fluxo de recuperação de senha e confirmação/reenvio de e-mail.
+- O fluxo de recuperação e redefinição de senha foi implementado na branch de preparação; ainda precisa de teste real de e-mail e configuração da URL de redirecionamento permitida no Supabase.
 - Implementar exclusão de conta e solicitação de exclusão de dados, com procedimento seguro no backend.
 - Adicionar estados de carregamento, prevenção de envio duplicado e validação de formulários.
 - Fixar uma versão específica do SDK Supabase no CDN em vez de usar o alias flutuante `@2`; avaliar integridade/subresource integrity ou empacotamento.
@@ -96,10 +98,14 @@ Pontos a revisar:
 - Incluir testes automatizados de fluxos essenciais.
 
 
-## 5.1 Correções já aplicadas na branch de preparação
+## 5.1 Correções já aplicadas na branch de preparação e no Supabase
 
 - Os links de localização agora passam por validação de protocolo e somente são renderizados quando usam `http:` ou `https:`; isso reduz o risco de links com esquemas executáveis.
 - A opção de estado do eletrônico foi normalizada para “Funcionando”, removendo o espaço inicial.
+- As funções privilegiadas foram movidas para o schema `private` e os privilégios de execução foram restringidos.
+- Políticas RLS foram explicitadas para `anon` e `authenticated`; administradores autenticados mantêm acesso administrativo.
+- Foram criados índices nas colunas `user_id` de eletrônicos e notificações.
+- Foi implementada a interface de recuperação e redefinição de senha no frontend.
 
 Essas alterações estão somente na branch `commercial-readiness` e na PR de documentação/correções. Não foram publicadas na branch principal nem no site de produção. Ainda precisam passar por testes de navegador e homologação antes de merge.
 
@@ -121,6 +127,10 @@ Assim, a listagem pública de pontos de coleta ficará vazia até que locais rea
 - Listagem de tabelas, colunas, chaves estrangeiras e estado de RLS.
 - Inspeção das políticas RLS, definições de funções, triggers e índices.
 - Consulta dos alertas de segurança, desempenho e saúde do Supabase.
+- Verificação dos privilégios das três funções no schema `private`: nenhuma é executável por `anon` ou `PUBLIC`; somente `private.is_admin()` é executável por `authenticated`.
+- Simulação da checagem de administrador para o usuário administrativo cadastrado: retornou `true`.
+- Consulta como papel `anon` à tabela de pontos de coleta: executou sem erro e retornou somente linhas visíveis pela política pública.
+- Nova consulta do linter: os alertas de funções SECURITY DEFINER e políticas duplicadas foram eliminados; permanece a proteção de senha vazada.
 - Busca por ocorrência de `service_role` no índice de código do repositório; nenhum resultado foi retornado. Isso não equivale a uma varredura completa de histórico, arquivos binários ou segredos.
 - Criação da branch de documentação `commercial-readiness`, sem alterar a branch principal.
 
@@ -138,9 +148,9 @@ Não se declara que esses testes passaram.
 
 1. Criar ambiente de homologação separado.
 2. Versionar o schema atual e as políticas em migrações.
-3. Ajustar privilégios de funções trigger e políticas RLS com testes.
+3. Concluído: ajustar privilégios de funções trigger e políticas RLS; conferir o reteste.
 4. Ativar proteção de senhas vazadas e configurar URLs de autenticação.
-5. Adicionar índices necessários.
+5. Concluído: adicionar índices necessários.
 6. Corrigir validação de URLs e detalhes de UX do frontend.
 7. Executar testes funcionais e de autorização.
 8. Validar política de privacidade, termos, retenção e exclusão de dados.
@@ -148,4 +158,4 @@ Não se declara que esses testes passaram.
 
 ## 9. Conclusão
 
-O EcoConecta possui uma base de produto demonstrável, mas a auditoria encontrou pendências concretas de segurança, configuração e operação. A versão atual pode ser apresentada como demonstração/protótipo em evolução, desde que suas limitações sejam informadas. A venda como solução institucional pronta deve aguardar a conclusão do plano de correção e dos testes de aceitação.
+O EcoConecta possui uma base de produto demonstrável, mas a auditoria encontrou pendências concretas de segurança, configuração e operação. As correções de banco descritas foram aplicadas e verificadas parcialmente. A versão ainda não deve ser anunciada como pronta para operação institucional: falta ativar a proteção de senhas vazadas no Dashboard, testar o fluxo de recuperação por e-mail, validar cadastro/login e realizar testes funcionais completos no navegador e com contas de papéis distintos.
