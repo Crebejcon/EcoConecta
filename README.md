@@ -31,6 +31,7 @@ A URL e a chave publicável estão configuradas em `app.js`. Para uma entrega a 
 ## Estado comercial
 Este repositório contém uma versão de produto em preparação. Consulte:
 - [Relatório de auditoria](docs/RELATORIO-AUDITORIA.md)
+- [Resultado dos testes técnicos](docs/RESULTADO-TESTES.md)
 - [Dossiê comercial](docs/DOSSIE-COMERCIAL.md)
 - [Checklist de transferência](docs/CHECKLIST-TRANSFERENCIA.md)
 - Migrações SQL em `supabase/migrations/`
