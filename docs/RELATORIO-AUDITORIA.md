@@ -180,3 +180,6 @@ O Security Advisor continua apontando somente o alerta `auth_leaked_password_pro
 O schema `private` está protegido por privilégios de schema no banco, mas a lista de schemas expostos na configuração da Data API deve ser confirmada no Dashboard. Não foi possível validar a implantação web em navegador nesta rodada; a branch `commercial-readiness` continua separada da `main` e não foi publicada na Vercel.
 
 **Status atualizado:** banco e fluxos transacionais essenciais testados com sucesso; preparação comercial avançada, mas ainda não certificada como pronta para produção ou transferência integral.
+
+
+- **Proteção contra autoelevação:** tentativa de usuário comum alterar o próprio papel para `admin` foi rejeitada pela política RLS (`WITH CHECK`), com erro de violação de política. O usuário de teste foi removido após a verificação.
