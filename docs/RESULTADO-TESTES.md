@@ -1,0 +1,37 @@
+# Resultado dos testes técnicos — EcoConecta
+
+**Data:** 2 de dezembro de 2026  
+**Ambiente:** projeto Supabase ativo; branch GitHub `commercial-readiness`  
+**Método:** consultas SQL transacionais e inspeção estática. Dados sintéticos foram usados somente durante os testes e removidos/revertidos.
+
+## Resultado
+
+| Teste | Resultado | Evidência |
+|---|---|---|
+| Estado do projeto Supabase | Aprovado | Projeto respondeu `ACTIVE_HEALTHY` |
+| RLS nas tabelas de negócio | Aprovado | `profiles`, `collection_points`, `electronics` e `notifications` com RLS |
+| Criação automática de perfil | Aprovado | Trigger `auth.users → private.handle_new_user()` criou perfil em teste transacional |
+| Inserção de eletrônico | Aprovado | Inserção temporária com usuário de teste |
+| Notificação por mudança de status | Aprovado | Atualização de status gerou notificação |
+| Isolamento entre usuários | Aprovado | Usuário A viu 1 registro; usuário B viu 1 registro próprio |
+| Visibilidade administrativa | Aprovado | Admin de teste viu os 2 registros temporários |
+| Acesso ao schema privado | Aprovado no banco | `anon` sem USAGE; `authenticated` com USAGE necessário |
+| Índices por usuário | Aprovado | `electronics_user_id_idx` e `notifications_user_id_idx` presentes |
+| Limpeza de dados de teste | Aprovado | Nenhum perfil/eletrônico temporário remanescente |
+| Security Advisor | Pendente | Um alerta: leaked password protection desativada |
+
+## Pendências externas à validação SQL
+
+- Ativar **Leaked Password Protection** em Authentication → Settings → Password Security.
+- Confirmar que o schema `private` não está listado em Project Settings → API → Exposed schemas.
+- Configurar URL do site e redirect permitido para recuperação de senha: `https://ecoconecta-three.vercel.app/**`.
+- Testar cadastro, confirmação de e-mail, login, logout e recuperação de senha por e-mail real.
+- Testar os fluxos completos no navegador em desktop e celular.
+- Homologar publicação da branch `commercial-readiness`; ela ainda não foi mesclada à `main` nem implantada na Vercel.
+- Validar pontos de coleta reais e seus operadores. Atualmente a tabela `collection_points` está vazia.
+- Concluir revisão jurídica de LGPD, política de privacidade, termos, titularidade, licenças e contrato de transferência.
+- Definir backup, monitoramento, suporte e plano de continuidade com o comprador.
+
+## Conclusão
+
+Os testes transacionais do banco passaram e as verificações de isolamento de dados foram aprovadas. Isso é uma evidência técnica relevante, mas **não equivale a homologação integral do produto**. Não anunciar como certificado, sem pendências ou pronto para operação institucional até concluir os itens acima.
