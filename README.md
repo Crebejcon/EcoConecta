@@ -13,6 +13,7 @@ Plataforma web para apoiar o descarte responsável de resíduos eletrônicos. O 
 - `styles.css`: identidade visual e responsividade.
 - `app.js`: integração com Supabase e comportamento do frontend.
 - `docs/`: auditoria, preparação comercial e checklist de transferência.
+- `supabase/migrations/`: migrações SQL versionadas para as correções de RLS, funções privadas e índices.
 
 ## Configuração
 O frontend usa uma chave publicável do Supabase, própria para uso no navegador. Ela não deve ser confundida com uma chave `service_role` ou secret key. Nunca coloque credenciais privilegiadas no frontend, no GitHub ou em arquivos distribuídos.
@@ -32,5 +33,6 @@ Este repositório contém uma versão de produto em preparação. Consulte:
 - [Relatório de auditoria](docs/RELATORIO-AUDITORIA.md)
 - [Dossiê comercial](docs/DOSSIE-COMERCIAL.md)
 - [Checklist de transferência](docs/CHECKLIST-TRANSFERENCIA.md)
+- Migrações SQL em `supabase/migrations/`
 
 **Importante:** documentação e análise estática não substituem testes de aceitação em ambiente real, revisão jurídica/LGPD, validação operacional dos pontos de coleta ou contrato de transferência de direitos.
