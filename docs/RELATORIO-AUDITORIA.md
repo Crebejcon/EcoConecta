@@ -22,7 +22,7 @@ O projeto Supabase respondeu com estado `ACTIVE_HEALTHY`. Foram identificadas op
 - Banco público: `profiles`, `collection_points`, `electronics`, `notifications`.
 - Todas as quatro tabelas consultadas estão com RLS habilitado.
 - Nenhuma Edge Function foi encontrada.
-- A listagem de migrações retornou vazia; isso indica ausência de histórico de migrações registrado pela ferramenta, não prova ausência de alterações manuais anteriores.
+- A consulta atual do histórico retornou três migrações versionadas aplicadas em 2 de dezembro de 2026.
 
 ## 3. Alertas confirmados no Supabase
 
@@ -159,3 +159,24 @@ Não se declara que esses testes passaram.
 ## 9. Conclusão
 
 O EcoConecta possui uma base de produto demonstrável, mas a auditoria encontrou pendências concretas de segurança, configuração e operação. As correções de banco descritas foram aplicadas e verificadas parcialmente. A versão ainda não deve ser anunciada como pronta para operação institucional: falta ativar a proteção de senhas vazadas no Dashboard, testar o fluxo de recuperação por e-mail, validar cadastro/login e realizar testes funcionais completos no navegador e com contas de papéis distintos.
+
+
+## 10. Reteste complementar — 2 de dezembro de 2026
+
+Foram executados testes transacionais diretamente no PostgreSQL, com dados temporários e rollback/limpeza ao final:
+
+- **Cadastro de perfil:** inserção temporária em `auth.users` acionou `on_auth_user_created` e criou o perfil correspondente.
+- **Registro de eletrônico:** o fluxo de inserção na tabela `electronics` funcionou para usuário autenticado simulado.
+- **Notificação automática:** a alteração temporária de status gerou a notificação correspondente.
+- **Isolamento entre usuários:** duas contas de teste visualizaram somente um registro cada; o administrador visualizou os dois registros.
+- **Privilégios do schema privado:** `anon` não possui USAGE no schema `private`; `authenticated` possui o acesso necessário às políticas.
+- **Índices:** os dois índices esperados estão presentes.
+- **Limpeza:** as contas e registros temporários foram removidos; a verificação final não encontrou perfis ou eletrônicos de teste remanescentes.
+
+O teste de fluxo de banco não substitui cadastro real por e-mail, confirmação, login de navegador, redefinição de senha, testes visuais/responsivos, teste de carga ou homologação independente.
+
+O Security Advisor continua apontando somente o alerta `auth_leaked_password_protection` (proteção contra senhas vazadas desativada). O projeto não oferece, nesta sessão, uma operação de ferramenta para alterar essa configuração do Auth.
+
+O schema `private` está protegido por privilégios de schema no banco, mas a lista de schemas expostos na configuração da Data API deve ser confirmada no Dashboard. Não foi possível validar a implantação web em navegador nesta rodada; a branch `commercial-readiness` continua separada da `main` e não foi publicada na Vercel.
+
+**Status atualizado:** banco e fluxos transacionais essenciais testados com sucesso; preparação comercial avançada, mas ainda não certificada como pronta para produção ou transferência integral.
