@@ -36,3 +36,24 @@
 ## Conclusão
 
 Os testes transacionais do banco passaram e as verificações de isolamento de dados foram aprovadas. Isso é uma evidência técnica relevante, mas **não equivale a homologação integral do produto**. Não anunciar como certificado, sem pendências ou pronto para operação institucional até concluir os itens acima.
+
+
+## Reteste de privilégios mínimos — 2 de dezembro de 2026
+
+A inspeção de grants encontrou permissões de tabela amplas herdadas por `anon` e `authenticated`, embora a RLS bloqueasse as operações sem política correspondente. Foi aplicada a migração `202612020004_enforce_least_privilege_table_grants` para reduzir a superfície de acesso:
+
+- `anon`: somente SELECT em pontos de coleta (a política limita a pontos ativos).
+- `authenticated`: SELECT em perfis, eletrônicos e notificações; INSERT de eletrônicos apenas nos campos necessários; UPDATE apenas do status de eletrônicos; UPDATE apenas de `read_at` nas notificações; gestão de pontos de coleta sob políticas administrativas.
+- Usuário comum não pode definir o status inicial nem alterar o papel de perfil.
+- Privilégios padrão para futuras tabelas do schema public foram restringidos.
+
+Verificação de privilégios:
+- anon não pode consultar perfis nem inserir eletrônicos.
+- authenticated não pode inserir perfil, atualizar papel, definir status inicial nem alterar título de notificação.
+- authenticated pode atualizar status (a RLS exige admin) e marcar leitura de notificação.
+
+Teste funcional com usuário de teste e admin:
+- usuário autenticado criou eletrônico com status padrão `Recebido`;
+- administrador alterou para `Em análise`;
+- trigger criou uma notificação;
+- transação revertida integralmente ao final.
