@@ -14,6 +14,7 @@
 | Inserção de eletrônico | Aprovado | Inserção temporária com usuário de teste |
 | Notificação por mudança de status | Aprovado | Atualização de status gerou notificação |
 | Isolamento entre usuários | Aprovado | Usuário A viu 1 registro; usuário B viu 1 registro próprio |
+| Proteção contra autoelevação | Aprovado | Tentativa de usuário comum alterar o próprio papel para `admin` foi bloqueada por RLS |
 | Visibilidade administrativa | Aprovado | Admin de teste viu os 2 registros temporários |
 | Acesso ao schema privado | Aprovado no banco | `anon` sem USAGE; `authenticated` com USAGE necessário |
 | Índices por usuário | Aprovado | `electronics_user_id_idx` e `notifications_user_id_idx` presentes |
