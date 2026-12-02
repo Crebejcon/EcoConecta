@@ -90,10 +90,10 @@ Pontos a revisar:
 ### Melhorias necessárias
 - Fixar uma versão específica do SDK Supabase no CDN em vez de usar o alias flutuante `@2`; avaliar integridade/subresource integrity ou empacotamento.
 - Tratar erros de rede e de autenticação com mensagens amigáveis e sem expor detalhes internos.
+- Confirmar que o schema `private` não está incluído na lista de schemas expostos pela API do projeto Supabase.
 - O fluxo de recuperação e redefinição de senha foi implementado na branch de preparação; ainda precisa de teste real de e-mail e configuração da URL de redirecionamento permitida no Supabase.
 - Implementar exclusão de conta e solicitação de exclusão de dados, com procedimento seguro no backend.
 - Adicionar estados de carregamento, prevenção de envio duplicado e validação de formulários.
-- Fixar uma versão específica do SDK Supabase no CDN em vez de usar o alias flutuante `@2`; avaliar integridade/subresource integrity ou empacotamento.
 - Considerar proteção contra abuso, rate limiting e monitoramento.
 - Incluir testes automatizados de fluxos essenciais.
 
