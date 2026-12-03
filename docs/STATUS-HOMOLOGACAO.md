@@ -1,39 +1,29 @@
 # Status de homologação e comercialização — EcoConecta
 
-**Data:** 2 de dezembro de 2026  
-**Repositório:** Crebejcon/EcoConecta  
-**Branch principal:** main  
+**Atualização:** 3 de dezembro de 2026  
+**Branch de preparação:** commercial-readiness-20261203  
 **Projeto Supabase:** ienmjergjkcytnvpfkkj
 
-## Situação confirmada nesta revisão
+## Situação verificada/documentada
+- Projeto Supabase consultado: ACTIVE_HEALTHY.
+- RLS habilitada nas quatro tabelas de negócio, conforme verificações anteriores.
+- Testes transacionais anteriores documentaram bloqueio de autoelevação e de ações administrativas por usuário comum.
+- Supabase Advisor reporta auth_leaked_password_protection: proteção contra senhas vazadas desativada.
+- Consulta atual ao banco confirmou dois pontos ativos: Ecoponto Municipal e Sesc Paraíso, em Paraíso do Tocantins.
+- O responsável informou testes em Android e computador e que os pontos foram validados.
+- O responsável informou que o schema private está configurado como não exposto; a confirmação independente da lista Exposed schemas não foi obtida nesta revisão.
+- A recuperação de senha foi removida intencionalmente nesta branch comercial.
+- Foram criadas páginas de Política de Privacidade e Termos de Uso em formato de minuta, mais minuta contratual e procedimento de backup/restauração.
 
-- A PR #1 foi mesclada à branch `main` em 2/12/2026. Commit de merge: `8685fc49d17cb12294d90522628b79424830b0c2`.
-- O workflow GitHub Actions **Quality checks** do commit de merge terminou com conclusão `success` (run #10).
-- O status de implantação reportado pela integração Vercel para o commit de merge é `success`.
-- O projeto Supabase está `ACTIVE_HEALTHY`.
-- O Security Advisor reporta um único aviso: `auth_leaked_password_protection` (proteção contra senhas vazadas desativada).
-- A proteção contra senhas vazadas foi identificada no painel como recurso indisponível no plano atual; não é possível marcá-la como concluída sem alterar o plano.
-- A migração de privilégios mínimos está presente em `main`; os testes transacionais de RLS, isolamento, criação de registros e notificações estão documentados em `RESULTADO-TESTES.md`.
+## Pendências antes da operação pelo comprador
+1. Preencher os dados do controlador e o canal de privacidade nas páginas legais.
+2. Confirmar com advogado a titularidade dos direitos, licenças de terceiros, LGPD, política, termos e contrato.
+3. Confirmar Auth Site URL, Redirect URLs, confirmação de e-mail e SMTP no ambiente do comprador.
+4. Conferir a lista Exposed schemas e permissões no projeto que será operado.
+5. Executar backup lógico e teste de restauração em ambiente separado; o projeto atual está no plano Free e não dispõe de backups automáticos diários.
+6. Executar testes ponta a ponta no ambiente do comprador, com contas e caixas de e-mail controladas.
+7. Confirmar os dados operacionais dos pontos com os operadores e manter evidências.
+8. Rever o aviso do Advisor sobre proteção contra senhas vazadas e decidir se o plano/configuração do comprador será ajustado.
 
-## Pendências ainda não comprovadas
-
-1. **Auth URLs:** configurar/confirmar no Supabase Dashboard o Site URL e os Redirect URLs para o domínio de produção e o fluxo de recuperação. A integração disponível não permite editar essas configurações do Auth.
-2. **Schemas expostos:** confirmar em Project Settings → API → Exposed schemas que o schema `private` não está exposto. Os privilégios SQL do schema já foram restringidos, mas a lista da Data API precisa de confirmação no Dashboard.
-3. **E-mail real:** executar cadastro, confirmação, login, logout, solicitação de recuperação e redefinição de senha com uma caixa de e-mail real. Testes SQL não substituem este teste.
-4. **Navegadores e dispositivos:** executar smoke tests manuais em Android/iOS e desktop, incluindo navegação, formulários, autenticação, histórico, notificações e painel admin. A checagem estática e o build não equivalem a teste de navegador.
-5. **Pontos de coleta:** a tabela de pontos de coleta estava vazia na última inspeção. Só cadastrar locais após confirmar nome, endereço, materiais aceitos, horários, contato e autorização do operador.
-6. **Jurídico e transferência:** validar titularidade do código e ativos, licenças de terceiros, papéis LGPD, política de privacidade, termos, tratamento/eliminação de dados e contrato. A minuta pode ser preparada, mas não equivale a parecer jurídico.
-7. **Operação:** definir domínio sob titularidade adequada, backups e teste de restauração, monitoramento, suporte, SLA e plano de continuidade conforme o comprador.
-
-## Como concluir
-
-- No Supabase Dashboard, abrir Authentication → URL Configuration e confirmar o Site URL e os Redirect URLs.
-- Em Project Settings → API, verificar a lista de Exposed schemas.
-- Realizar os testes de e-mail com contas controladas, sem usar dados de terceiros.
-- Fazer testes manuais em pelo menos um Android e um desktop, registrando evidências e erros.
-- Informar a cidade/região e fornecer os dados verificados dos pontos de coleta ou contatos dos operadores.
-- Preencher e revisar a documentação contratual com os dados das partes e o modelo de negócio escolhido.
-
-## Declaração de status
-
-A integração do código na branch principal e as verificações automatizadas foram concluídas. O banco passou pelos testes transacionais descritos na documentação. **O produto ainda não está homologado integralmente para operação institucional ou transferência comercial**, porque as pendências acima não foram executadas ou verificadas. Não anunciar certificação, cobertura de coleta ou testes de e-mail/dispositivo que ainda não ocorreram.
+## Estado comercial
+O projeto pode ser anunciado e negociado como MVP demonstrável com limitações transparentes. Não declarar homologação integral, certificação, pentest, backup restaurável testado ou revisão jurídica concluída. A branch de preparação não representa por si só publicação na Vercel nem substitui o aceite do comprador.
