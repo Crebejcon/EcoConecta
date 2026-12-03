@@ -13,13 +13,16 @@ const referencedIds = [...js.matchAll(/\$\(["']([^"']+)["']\)/g)].map(m => m[1])
 const missing = [...new Set(referencedIds)].filter(id => !ids.includes(id));
 assert.deepEqual(missing, [], `IDs usados no app.js mas ausentes no HTML: ${missing.join(", ")}`);
 
-for (const id of ["auth-form", "auth-reset", "electronics-form", "point-form", "admin-records", "points-list", "history-list", "notifications-list"]) {
+for (const id of ["auth-form", "auth-email-wrap", "electronics-form", "point-form", "admin-records", "points-list", "history-list", "notifications-list"]) {
   assert.ok(ids.includes(id), `Elemento essencial ausente: ${id}`);
 }
 assert.ok(html.includes('src="app.js"'), "app.js não está incluído");
 assert.ok(html.includes('href="styles.css"'), "styles.css não está incluído");
 assert.ok(js.includes("safeHttpUrl"), "Validação de URL externa ausente");
-assert.ok(js.includes("resetPasswordForEmail"), "Fluxo de recuperação de senha ausente");
+assert.ok(!js.includes("resetPasswordForEmail") && !js.includes("PASSWORD_RECOVERY") && !js.includes("updateUser({password})"), "A recuperação de senha deve permanecer fora desta versão comercial");
+assert.ok(!html.includes("auth-reset") && !html.includes("Esqueci minha senha"), "A interface não deve oferecer recuperação de senha");
+assert.ok(html.includes("privacidade.html") && html.includes("termos.html"), "Links legais ausentes do rodapé");
+assert.ok(existsSync("privacidade.html") && existsSync("termos.html"), "Páginas legais ausentes");
 assert.ok(css.length > 0, "styles.css está vazio");
 assert.ok(existsSync("supabase/migrations"), "Pasta de migrações ausente");
 
