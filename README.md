@@ -12,7 +12,8 @@ Plataforma web para apoiar o descarte responsável de resíduos eletrônicos. O 
 - `index.html`: estrutura das páginas, formulários, áreas de usuário e administração.
 - `styles.css`: identidade visual e responsividade.
 - `app.js`: integração com Supabase e comportamento do frontend.
-- `docs/`: auditoria, preparação comercial e checklist de transferência.
+- `docs/`: auditoria, preparação comercial, resultado dos testes e guia de entrega ao comprador.
+- `demo/index.html`: demonstração interativa isolada, com dados fictícios e sem conexão ao Supabase.
 - `supabase/migrations/`: migrações SQL versionadas para as correções de RLS, funções privadas e índices.
 
 ## Configuração
@@ -34,6 +35,8 @@ Este repositório contém uma versão de produto em preparação. Consulte:
 - [Resultado dos testes técnicos](docs/RESULTADO-TESTES.md)
 - [Dossiê comercial](docs/DOSSIE-COMERCIAL.md)
 - [Checklist de transferência](docs/CHECKLIST-TRANSFERENCIA.md)
+- [Guia de entrega segura ao comprador](docs/GUIA-ENTREGA-COMPRADOR.md)
+- [Abrir demonstração fictícia](demo/index.html)
 - Migrações SQL em `supabase/migrations/`
 
 **Importante:** documentação e análise estática não substituem testes de aceitação em ambiente real, revisão jurídica/LGPD, validação operacional dos pontos de coleta ou contrato de transferência de direitos.
