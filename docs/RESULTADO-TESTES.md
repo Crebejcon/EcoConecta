@@ -1,67 +1,57 @@
 # Resultado dos testes técnicos — EcoConecta
 
-**Data:** 2 de dezembro de 2026  
-**Ambiente:** projeto Supabase ativo; branch GitHub `commercial-readiness`  
-**Método:** consultas SQL transacionais e inspeção estática. Dados sintéticos foram usados somente durante os testes e removidos/revertidos.
+**Revisão documental:** 3 de dezembro de 2026  
+**Branch de referência:** `main`  
+**Commit mais recente consultado:** `0c480bafc8b72ef444e94f602bc8aea9094e5812`  
+**Projeto Supabase:** `ienmjergjkcytnvpfkkj`
 
-## Resultado
+## 1. Verificações técnicas registradas
 
-| Teste | Resultado | Evidência |
+| Verificação | Resultado documentado | Observação |
 |---|---|---|
-| Estado do projeto Supabase | Aprovado | Projeto respondeu `ACTIVE_HEALTHY` |
-| RLS nas tabelas de negócio | Aprovado | `profiles`, `collection_points`, `electronics` e `notifications` com RLS |
-| Criação automática de perfil | Aprovado | Trigger `auth.users → private.handle_new_user()` criou perfil em teste transacional |
-| Inserção de eletrônico | Aprovado | Inserção temporária com usuário de teste |
-| Notificação por mudança de status | Aprovado | Atualização de status gerou notificação |
-| Isolamento entre usuários | Aprovado | Usuário A viu 1 registro; usuário B viu 1 registro próprio |
-| Proteção contra autoelevação | Aprovado | Tentativa de usuário comum alterar o próprio papel para `admin` foi bloqueada por RLS |
-| Visibilidade administrativa | Aprovado | Admin de teste viu os 2 registros temporários |
-| Acesso ao schema privado | Aprovado no banco | `anon` sem USAGE; `authenticated` com USAGE necessário |
-| Índices por usuário | Aprovado | `electronics_user_id_idx` e `notifications_user_id_idx` presentes |
-| Limpeza de dados de teste | Aprovado | Nenhum perfil/eletrônico temporário remanescente |
-| Security Advisor | Pendente | Um alerta: leaked password protection desativada |
+| Saúde do projeto Supabase | Aprovado | Estado consultado: `ACTIVE_HEALTHY` |
+| RLS nas tabelas de negócio | Aprovado | `profiles`, `collection_points`, `electronics`, `notifications` |
+| Criação automática de perfil | Aprovado | Teste transacional com usuário sintético |
+| Inserção de eletrônico | Aprovado | Teste transacional |
+| Notificação após mudança de status | Aprovado | Trigger validado em transação |
+| Isolamento entre usuários | Aprovado | Usuários de teste visualizaram somente seus próprios registros |
+| Acesso administrativo simulado | Aprovado | Admin de teste visualizou registros previstos |
+| Bloqueio de autoelevação | Aprovado | Tentativa de alterar papel para admin foi bloqueada |
+| Grants e índices | Aprovado | Migração de menor privilégio e índices conferidos |
+| Limpeza dos dados temporários | Aprovado | Dados de teste removidos/revertidos |
+| Status Vercel | Sucesso reportado | Commit `0c480bafc8b72ef444e94f602bc8aea9094e5812` |
+| Demonstração fictícia | Página criada | Execução local, sem conexão ao banco real |
 
-## Pendências externas à validação SQL
+## 2. O que esses testes não comprovam
 
-- Ativar **Leaked Password Protection** em Authentication → Settings → Password Security.
-- Confirmar que o schema `private` não está listado em Project Settings → API → Exposed schemas.
-- Configurar URL do site e redirect permitido para recuperação de senha: `https://ecoconecta-three.vercel.app/**`.
-- Testar cadastro, confirmação de e-mail, login, logout e recuperação de senha por e-mail real.
-- Testar os fluxos completos no navegador em desktop e celular.
-- Homologar publicação da branch `commercial-readiness`; ela ainda não foi mesclada à `main` nem implantada na Vercel.
-- Validar pontos de coleta reais e seus operadores. Atualmente a tabela `collection_points` está vazia.
-- Concluir revisão jurídica de LGPD, política de privacidade, termos, titularidade, licenças e contrato de transferência.
-- Definir backup, monitoramento, suporte e plano de continuidade com o comprador.
+Os testes transacionais SQL não equivalem a teste de navegador nem homologação ponta a ponta. Ainda não declarar como aprovados:
+- cadastro, confirmação de e-mail, login, logout e redefinição de senha com e-mail real;
+- experiência completa em Android, iOS e desktop;
+- teste de carga, pentest independente e abuso;
+- backup e restauração;
+- revisão jurídica e validação de operadores de coleta.
 
-## Conclusão
+## 3. Pendências de configuração e operação
 
-Os testes transacionais do banco passaram e as verificações de isolamento de dados foram aprovadas. Isso é uma evidência técnica relevante, mas **não equivale a homologação integral do produto**. Não anunciar como certificado, sem pendências ou pronto para operação institucional até concluir os itens acima.
+1. Confirmar Site URL e Redirect URLs em Supabase Auth.
+2. Confirmar que o schema `private` não está em Exposed schemas.
+3. O Security Advisor registrou `auth_leaked_password_protection` como pendência no plano consultado.
+4. Executar testes de e-mail reais com caixas controladas.
+5. Testar em dispositivos e navegadores reais.
+6. A tabela `collection_points` estava vazia na última inspeção; não há pontos reais homologados documentados.
+7. Definir backups, restauração, monitoramento e suporte com o comprador.
 
+## 4. Demonstração
 
-## Reteste de privilégios mínimos — 2 de dezembro de 2026
+A página `demo/index.html` usa registros e usuários inteiramente fictícios. Permite:
+- pesquisar pontos de coleta fictícios;
+- simular um registro de eletrônico;
+- visualizar histórico;
+- alternar entre perfil cidadão e administrador;
+- alterar status e gerar notificação simulada.
 
-A inspeção de grants encontrou permissões de tabela amplas herdadas por `anon` e `authenticated`, embora a RLS bloqueasse as operações sem política correspondente. Foi aplicada a migração `202612020004_enforce_least_privilege_table_grants` para reduzir a superfície de acesso:
+A demonstração não chama Supabase, não envia e-mail e não persiste dados. Ela comprova a sequência visual/interativa de demonstração, não o funcionamento do backend em produção.
 
-- `anon`: somente SELECT em pontos de coleta (a política limita a pontos ativos).
-- `authenticated`: SELECT em perfis, eletrônicos e notificações; INSERT de eletrônicos apenas nos campos necessários; UPDATE apenas do status de eletrônicos; UPDATE apenas de `read_at` nas notificações; gestão de pontos de coleta sob políticas administrativas.
-- Usuário comum não pode definir o status inicial nem alterar o papel de perfil.
-- Privilégios padrão para futuras tabelas do schema public foram restringidos.
+## 5. Declaração
 
-Verificação de privilégios:
-- anon não pode consultar perfis nem inserir eletrônicos.
-- authenticated não pode inserir perfil, atualizar papel, definir status inicial nem alterar título de notificação.
-- authenticated pode atualizar status (a RLS exige admin) e marcar leitura de notificação.
-
-Teste funcional com usuário de teste e admin:
-- usuário autenticado criou eletrônico com status padrão `Recebido`;
-- administrador alterou para `Em análise`;
-- trigger criou uma notificação;
-- transação revertida integralmente ao final.
-
-
-## Integração contínua
-
-A execução GitHub Actions **Quality checks**, run #6, terminou com sucesso no commit mais recente validado:
-- verificação sintática de `app.js` com `node --check`;
-- verificação de IDs duplicados e seletores JavaScript sem elemento correspondente;
-- confirmação de presença dos elementos e arquivos essenciais.
+Os testes transacionais e verificações técnicas acima estão documentados como aprovados. As pendências externas continuam abertas. O EcoConecta deve ser apresentado como MVP demonstrável em preparação para homologação do ambiente comprador, não como sistema certificado ou integralmente pronto para operação institucional.
