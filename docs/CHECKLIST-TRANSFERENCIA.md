@@ -9,10 +9,11 @@ Use este checklist em qualquer venda, cessão, licenciamento ou implantação.
 - [ ] Definir exclusividade, prazo, território e possibilidade de revenda.
 - [ ] Definir o que não está incluído (Vercel, Supabase, domínio, serviços de e-mail, contas pessoais).
 - [ ] Concluir correções e testes do relatório de auditoria.
-- [ ] Preparar demonstração com dados fictícios.
+- [x] Preparar demonstração com dados fictícios (`demo/index.html`, isolada do banco).
 - [ ] Validar pontos de coleta e operadores antes de anunciar cobertura.
 
 ## Segurança e dados
+- [ ] Seguir o [Guia de entrega técnica ao comprador](GUIA-ENTREGA-COMPRADOR.md); criar serviços sob titularidade do comprador e não compartilhar credenciais pessoais.
 - [ ] Não transferir senha pessoal, token, service role ou secret key por e-mail/chat.
 - [ ] Criar contas e projetos sob titularidade do comprador quando apropriado.
 - [ ] Usar convites e transferência oficial de propriedade das plataformas.
