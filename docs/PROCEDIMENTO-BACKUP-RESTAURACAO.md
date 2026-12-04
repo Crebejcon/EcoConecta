@@ -1,4 +1,4 @@
-# Procedimento de backup e restauração — EcoConecta
+# Procedimento de backup e restauração — CICLUNE
 
 **Estado:** procedimento documentado; backup completo e restauração ainda não executados/testados nesta revisão.
 
