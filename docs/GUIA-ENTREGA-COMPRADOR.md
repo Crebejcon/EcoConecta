@@ -34,7 +34,7 @@ Não incluir dump de produção, usuários reais ou arquivos de configuração c
 - A versão comercial desta branch não possui recuperação de senha.
 - O Supabase Advisor apontou proteção contra senhas vazadas desativada no projeto consultado.
 - O proprietário informou que private não está exposto; confirmação independente no painel de schemas expostos ainda deve ser registrada.
-- O responsável informou testes em Android e computador e validação dos pontos; a consulta atual confirma dois pontos ativos cadastrados. A confirmação operacional com os operadores deve ser mantida em evidência.
+- O responsável informou testes em Android e computador e validação dos pontos; consulta SQL de 3 de dezembro de 2026 confirmou 15 pontos ativos, todos com link de localização. A confirmação operacional com os operadores deve ser mantida em evidência.
 - Backup e restauração não foram executados/testados nesta revisão.
 - Política e termos são minutas; precisam dos dados do controlador e revisão jurídica.
 - Não foi realizado pentest independente nem teste de carga.
