@@ -205,7 +205,7 @@
     if(isAdmin)await loadAdminExtended();
   }
   const originalUpdateAccountUI=updateAccountUI;
-  updateAccountUI=async function(){await originalUpdateAccountUI();if(db&&currentUser)await Promise.all([loadChallenges(),loadRewards(),loadMyOrganizations()]);if(db&&isAdmin)await loadAdminExtended();};
+  updateAccountUI=async function(){await originalUpdateAccountUI();if(db){if(currentUser)await Promise.all([loadChallenges(),loadRewards()]);await loadMyOrganizations();}if(db&&isAdmin)await loadAdminExtended();};
   const originalLoadPoints=loadPoints;
   loadPoints=async function(){await originalLoadPoints();if(activeTenantId)allPoints=(allPoints||[]).filter(p=>p.organization_id===activeTenantId);populatePointFilters();renderFilteredPoints();};
   document.addEventListener('DOMContentLoaded',async()=>{await initEvents();if(db)await refreshExtended();else{el('challenge-list').innerHTML='<div class="empty-state">Conecte sua conta para acessar os desafios.</div>';el('partner-list').innerHTML='<p class="muted">Conecte o banco para carregar parceiros.</p>';el('plan-list').innerHTML='<div class="empty-state">Conecte o banco para carregar soluções.</div>'; }});
