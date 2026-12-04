@@ -21,5 +21,7 @@ jobs:
           node-version: 22
       - name: Check JavaScript syntax
         run: node --check app.js
+      - name: Check extended feature modules
+        run: node --check features.js
       - name: Validate HTML and application wiring
         run: node scripts/validate.mjs
