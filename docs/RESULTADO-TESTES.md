@@ -1,4 +1,4 @@
-# Resultado dos testes técnicos — EcoConecta
+# Resultado dos testes técnicos — CICLUNE
 
 **Atualização documental:** 3 de dezembro de 2026  
 **Branch desta preparação:** commercial-readiness-20261203  
