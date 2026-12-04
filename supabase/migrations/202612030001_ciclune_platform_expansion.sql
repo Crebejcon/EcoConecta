@@ -216,7 +216,8 @@ revoke all privileges on table public.collection_point_reports, public.organizat
  public.partner_profiles, public.challenges, public.challenge_participations, public.user_reward_ledger, public.subscription_plans
 from public, anon, authenticated;
 
-grant select, insert on public.collection_point_reports to authenticated;
+grant select on public.collection_point_reports to authenticated;
+grant insert (point_id,reporter_id,reason,description) on public.collection_point_reports to authenticated;
 grant update (status,reviewed_by,reviewed_at) on public.collection_point_reports to authenticated;
 grant select on public.organizations, public.organization_memberships to authenticated;
 grant select, insert, update, delete on public.organizations, public.organization_memberships to authenticated;
