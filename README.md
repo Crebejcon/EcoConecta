@@ -1,4 +1,4 @@
-# EcoConecta
+# CICLUNE
 
 Plataforma web para apoiar o descarte responsável de resíduos eletrônicos. Permite consultar pontos cadastrados, criar conta, registrar eletrônicos e acompanhar o status dos registros. A área administrativa permite acompanhar solicitações e cadastrar pontos.
 
@@ -39,6 +39,6 @@ O frontend utiliza chave publicável do Supabase, própria para uso no navegador
 - [Demonstração fictícia](demo/index.html)
 
 ## Estado comercial
-O EcoConecta pode ser apresentado e negociado como MVP demonstrável, com escopo e limitações declarados. Não deve ser anunciado como certificado, juridicamente homologado, submetido a pentest independente ou pronto para operação crítica. Política e termos precisam ser preenchidos pelo controlador e revisados antes da publicação definitiva. Backup/restauração ainda precisam de execução e teste.
+O CICLUNE pode ser apresentado e negociado como MVP demonstrável, com escopo e limitações declarados. Não deve ser anunciado como certificado, juridicamente homologado, submetido a pentest independente ou pronto para operação crítica. Política e termos precisam ser preenchidos pelo controlador e revisados antes da publicação definitiva. Backup/restauração ainda precisam de execução e teste.
 
 A preparação desta branch não publica automaticamente a versão na produção. Consulte o status de homologação e os relatórios antes de qualquer transferência.
