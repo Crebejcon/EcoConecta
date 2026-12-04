@@ -26,3 +26,11 @@ footer{background:#071b12}
 .modal-card{background:#0d2418}
 .toast{background:#dff4d2;color:#15351d}
 @media(max-width:520px){.brand-symbol{width:34px;height:34px}.brand-name{font-size:17px}}
+
+/* Contraste das páginas institucionais */
+.legal-page{color:var(--text)}
+.legal-page h1,.legal-page h2{color:var(--text)}
+.legal-page .legal-meta{color:var(--muted)}
+.legal-page a{color:var(--green)}
+.legal-page a:hover{color:#c1ed8d}
+.legal-page .legal-alert{color:#594315}
