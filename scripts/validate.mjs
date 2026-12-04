@@ -21,7 +21,7 @@ assert.ok(html.includes('href="styles.css"'), "styles.css não está incluído")
 assert.ok(js.includes("safeHttpUrl"), "Validação de URL externa ausente");
 assert.ok(!js.includes("resetPasswordForEmail") && !js.includes("PASSWORD_RECOVERY") && !js.includes("updateUser({password})"), "A recuperação de senha deve permanecer fora desta versão comercial");
 assert.ok(!html.includes("auth-reset") && !html.includes("Esqueci minha senha"), "A interface não deve oferecer recuperação de senha");
-assert.ok(html.includes("privacidade.html") && html.includes("termos.html"), "Links legais ausentes do rodapé");
+assert.ok(!html.includes("privacidade.html") && !html.includes("termos.html"), "Minutas jurídicas não devem ser expostas como políticas finais no site público");
 assert.ok(existsSync("privacidade.html") && existsSync("termos.html"), "Páginas legais ausentes");
 assert.ok(css.length > 0, "styles.css está vazio");
 assert.ok(existsSync("supabase/migrations"), "Pasta de migrações ausente");
