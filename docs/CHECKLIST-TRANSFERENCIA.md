@@ -1,4 +1,4 @@
-# Checklist de transferência e entrega — EcoConecta
+# Checklist de transferência e entrega — CICLUNE
 
 ## Antes de anunciar e negociar
 - [ ] Confirmar titularidade do código e direitos autorais.
