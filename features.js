@@ -91,7 +91,14 @@
     const selector=el('point-organization');if(selector){const previous=selector.value;selector.innerHTML='<option value="">CICLUNE geral</option>'+(data||[]).filter(o=>o.status==='active').map(o=>'<option value="'+text(o.id)+'">'+text(o.name)+'</option>').join('');selector.value=previous;}
     el('organization-list').innerHTML=(data||[]).length?'<div class="table-wrap"><table><thead><tr><th>Organização</th><th>Plano</th><th>Status</th><th>Identificador</th></tr></thead><tbody>'+(data||[]).map(o=>'<tr><td>'+text(o.name)+'</td><td>'+text(o.plan_code)+'</td><td>'+text(o.status)+'</td><td>'+text(o.slug)+'</td></tr>').join('')+'</tbody></table></div>':'<p class="muted">Nenhuma organização cadastrada.</p>';
   }
-  async function loadAdminExtended(){if(!isAdmin)return;await Promise.all([loadAnalytics(),loadReports(),loadOrganizations()]);}
+
+  async function loadChallengeParticipants(){
+    if(!isAdmin)return;
+    const {data,error}=await db.from('challenge_participations').select('id,user_id,progress,completed_at,challenges(title,target_count,reward_points),profiles(full_name,email)').order('created_at',{ascending:false}).limit(300);
+    if(error){el('challenge-participants').textContent='Não foi possível carregar participantes.';return;}
+    el('challenge-participants').innerHTML=(data||[]).length?'<table><thead><tr><th>Desafio</th><th>Participante</th><th>Progresso</th><th>Situação</th><th>Ação</th></tr></thead><tbody>'+(data||[]).map(p=>'<tr><td>'+text(p.challenges?.title)+'</td><td>'+text(p.profiles?.full_name||p.profiles?.email)+'</td><td>'+text(p.progress)+' / '+text(p.challenges?.target_count)+'</td><td>'+(p.completed_at?'Concluído':'Em andamento')+'</td><td>'+(p.completed_at?'—':'<button class="text-button complete-challenge" data-participation="'+text(p.id)+'" data-user="'+text(p.user_id)+'" data-target="'+text(p.challenges?.target_count)+'" data-points="'+text(p.challenges?.reward_points)+'" data-title="'+text(p.challenges?.title)+'">Concluir e premiar</button>')+'</td></tr>').join('')+'</tbody></table>':'<p class="muted">Ainda não há participantes inscritos.</p>';
+  }
+\n  async function loadAdminExtended(){if(!isAdmin)return;await Promise.all([loadAnalytics(),loadReports(),loadOrganizations(),loadChallengeParticipants()]);}
   async function exportAdminCsv(){
     if(!isAdmin)return;
     setMessage('export-message','Preparando exportação...');
@@ -182,7 +189,7 @@
     });
     el('report-close')?.addEventListener('click',()=>show('report-modal',false));
     el('refresh-analytics')?.addEventListener('click',loadAdminExtended);
-    el('refresh-reports')?.addEventListener('click',loadReports);
+    el('refresh-reports')?.addEventListener('click',loadReports);\n    el('refresh-participants')?.addEventListener('click',loadChallengeParticipants);\n    el('challenge-participants')?.addEventListener('click',async e=>{const b=e.target.closest('[data-participation]');if(!b)return;b.disabled=true;const now=new Date().toISOString();const upd=await db.from('challenge_participations').update({progress:Number(b.dataset.target),completed_at:now}).eq('id',b.dataset.participation).select('id').single();if(upd.error){toast('Não foi possível concluir o desafio.');b.disabled=false;return;}const award=await db.from('user_reward_ledger').insert({user_id:b.dataset.user,points:Number(b.dataset.points),reason:'Conclusão do desafio: '+b.dataset.title,awarded_by:currentUser.id});if(award.error){await db.from('challenge_participations').update({progress:0,completed_at:null}).eq('id',b.dataset.participation);toast('A premiação falhou; a conclusão foi revertida.');await loadChallengeParticipants();return;}toast('Desafio concluído e pontos creditados!');await loadChallengeParticipants();});
     el('export-csv')?.addEventListener('click',exportAdminCsv);
     el('export-pdf')?.addEventListener('click',exportAdminPdf);
     el('api-docs-btn')?.addEventListener('click',()=>window.open('https://supabase.com/docs/guides/api','_blank','noopener'));
