@@ -177,6 +177,7 @@
     el('point-material-filter')?.addEventListener('change',renderFilteredPoints);
     el('point-search')?.addEventListener('input',renderFilteredPoints);
     el('guide-search')?.addEventListener('input',e=>{const q=e.target.value.toLocaleLowerCase('pt-BR');document.querySelectorAll('[data-guide]').forEach(card=>card.classList.toggle('hidden',!card.dataset.guide.includes(q)&&!card.textContent.toLocaleLowerCase('pt-BR').includes(q)));});
+    el('points-list')?.addEventListener('click',e=>{const b=e.target.closest('[data-map-point]');if(!b)return;const p=(allPoints||[]).find(x=>x.id===b.dataset.mapPoint);if(!p)return;const query=[p.name,p.address,p.city].filter(Boolean).join(', ');const frame=el('point-map-frame');frame.src='https://maps.google.com/maps?q='+encodeURIComponent(query)+'&output=embed';frame.hidden=false;el('point-map').scrollIntoView({behavior:'smooth',block:'center'});});
     el('points-list')?.addEventListener('click',e=>{const b=e.target.closest('[data-report-point]');if(!b)return;if(!currentUser){toast('Entre na sua conta para informar um problema.');openAuth('login');return;}el('report-point-id').value=b.dataset.reportPoint;el('report-message').textContent='';el('report-form').reset();el('report-point-id').value=b.dataset.reportPoint;show('report-modal');});
     el('report-close')?.addEventListener('click',()=>show('report-modal',false));
     el('report-modal')?.addEventListener('click',e=>{if(e.target.id==='report-modal')show('report-modal',false);});
