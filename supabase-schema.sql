@@ -1,4 +1,4 @@
--- EcoConecta: execute este arquivo no SQL Editor do Supabase.
+-- CICLUNE: schema inicial de referência. Aplique as migrações versionadas em ambiente novo.
 create extension if not exists pgcrypto;
 
 create table if not exists public.profiles (
