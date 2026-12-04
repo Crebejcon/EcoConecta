@@ -34,7 +34,7 @@
     el('points-list').innerHTML=list.length?list.map(p=>{
       const fallback='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([p.name,p.address,p.city].filter(Boolean).join(', '));
       const map=safeHttpUrl(p.map_url)||fallback;
-      return '<article class="point-card"><h3>'+text(p.name)+'</h3><p>⌖ '+text([p.address,p.neighborhood,p.city].filter(Boolean).join(', '))+'</p><p>♻ '+text(p.materials||'Consulte os materiais aceitos no local')+'</p><a target="_blank" rel="noopener noreferrer" href="'+text(map)+'">Ver localização ↗</a><button type="button" class="report-point" data-report-point="'+text(p.id)+'">Informar problema</button></article>';
+      return '<article class="point-card"><h3>'+text(p.name)+'</h3><p>⌖ '+text([p.address,p.neighborhood,p.city].filter(Boolean).join(', '))+'</p><p>♻ '+text(p.materials||'Consulte os materiais aceitos no local')+'</p><a target="_blank" rel="noopener noreferrer" href="'+text(map)+'">Ver localização ↗</a><button type="button" class="map-point" data-map-point="'+text(p.id)+'">Mostrar no mapa</button><button type="button" class="report-point" data-report-point="'+text(p.id)+'">Informar problema</button></article>';
     }).join(''):'<div class="empty-state">Nenhum ponto encontrado com esses filtros.</div>';
   }
   async function refreshPointsExtended(){await loadPoints();populatePointFilters();renderFilteredPoints();}
@@ -173,6 +173,12 @@
 
   async function initEvents(){
     if(extendedReady)return;extendedReady=true;
+    const menu=el('menu-toggle'),topbar=document.querySelector('.topbar'),nav=el('main-nav');
+    const closeMenu=()=>{topbar?.classList.remove('menu-open');menu?.setAttribute('aria-expanded','false');menu?.setAttribute('aria-label','Abrir menu');};
+    menu?.addEventListener('click',()=>{const opened=topbar?.classList.toggle('menu-open')||false;menu.setAttribute('aria-expanded',String(opened));menu.setAttribute('aria-label',opened?'Fechar menu':'Abrir menu');});
+    nav?.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
+    document.addEventListener('click',e=>{if(topbar?.classList.contains('menu-open')&&!topbar.contains(e.target))closeMenu();});
     el('point-city-filter')?.addEventListener('change',renderFilteredPoints);
     el('point-material-filter')?.addEventListener('change',renderFilteredPoints);
     el('point-search')?.addEventListener('input',renderFilteredPoints);
