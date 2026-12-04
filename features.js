@@ -179,6 +179,7 @@
     nav?.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
     document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
     document.addEventListener('click',e=>{if(topbar?.classList.contains('menu-open')&&!topbar.contains(e.target))closeMenu();});
+    el('solutions-signup')?.addEventListener('click',()=>el('signup-open')?.click());
     el('point-city-filter')?.addEventListener('change',renderFilteredPoints);
     el('point-material-filter')?.addEventListener('change',renderFilteredPoints);
     el('point-search')?.addEventListener('input',renderFilteredPoints);
