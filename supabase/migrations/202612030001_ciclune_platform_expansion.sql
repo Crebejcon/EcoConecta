@@ -189,7 +189,15 @@ drop policy if exists "admins manage plans" on public.subscription_plans;
 create policy "admins manage plans" on public.subscription_plans for all to authenticated
 using (private.is_admin()) with check (private.is_admin());
 
--- Organization managers may manage only their own organization's points.
+-- Organization members can inspect all points belonging to their own operation.
+drop policy if exists "organization members read own points" on public.collection_points;
+create policy "organization members read own points" on public.collection_points for select to authenticated
+using (organization_id is not null and exists (
+  select 1 from public.organization_memberships m
+  where m.organization_id = collection_points.organization_id
+    and m.user_id = (select auth.uid())
+));
+\n-- Organization managers may manage only their own organization's points.
 drop policy if exists "organization managers insert points" on public.collection_points;
 create policy "organization managers insert points" on public.collection_points for insert to authenticated
 with check (organization_id is not null and exists (
