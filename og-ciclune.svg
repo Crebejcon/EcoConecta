@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071b12"/><stop offset="1" stop-color="#102f20"/></linearGradient><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a7df63"/><stop offset="1" stop-color="#16834a"/></linearGradient></defs>
+<rect width="1200" height="630" fill="url(#bg)"/><circle cx="940" cy="160" r="310" fill="#1e6b3d" opacity=".14"/><circle cx="140" cy="610" r="300" fill="#75b843" opacity=".08"/>
+<g transform="translate(190 185) scale(2.45)"><path d="M70 20A35 35 0 1 0 76 66" fill="none" stroke="#e8f2e9" stroke-width="10" stroke-linecap="round"/><path d="M21 59C34 24 61 17 81 17 76 42 57 67 21 59Z" fill="url(#g)"/><path d="M29 57C43 47 55 37 72 25" fill="none" stroke="#0c3925" stroke-width="3.5" stroke-linecap="round"/></g>
+<text x="440" y="325" font-family="Arial,sans-serif" font-size="112" font-weight="800" letter-spacing="5" fill="#f3f7f2">CICLUNE</text>
+<text x="447" y="390" font-family="Arial,sans-serif" font-size="25" letter-spacing="7" fill="#b8cbbd">TECNOLOGIA QUE TRANSFORMA O FUTURO</text>
+<path d="M445 435H1015" stroke="#4e9b5d" stroke-width="3" opacity=".8"/>
+</svg>
