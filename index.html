@@ -94,7 +94,13 @@
   </div>
   <div class="panel notifications-panel"><h3>Notificações</h3><div id="notifications-list"><p class="muted">As atualizações dos seus registros aparecerão aqui.</p></div></div>
 </section>
-<section class="section admin-section hidden" id="admin-area">
+
+<section class="section dashboard hidden" id="org-area">
+  <div class="section-heading"><span class="eyebrow">ESPAÇO DA ORGANIZAÇÃO</span><h2 id="org-area-title">Minha organização</h2><p>Gerencie os pontos de coleta vinculados à sua operação.</p></div>
+  <div class="panel"><label>Organização<select id="member-org-select"></select></label><div id="org-points-list"><p class="muted">Carregando pontos...</p></div></div>
+  <form id="org-point-form" class="panel admin-form hidden"><h3>Novo ponto da organização</h3><label>Nome<input id="member-point-name" required maxlength="120"></label><label>Cidade<input id="member-point-city" required maxlength="80"></label><label>Bairro<input id="member-point-neighborhood" maxlength="80"></label><label>Endereço<input id="member-point-address" required maxlength="180"></label><label>Materiais aceitos<input id="member-point-materials" maxlength="250"></label><label>Link de localização<input id="member-point-url" type="url"></label><button class="btn btn-primary" type="submit">Cadastrar ponto</button><p class="form-message" id="member-point-message"></p></form>
+</section>
+\n<section class="section admin-section hidden" id="admin-area">
   <div class="section-heading"><span class="eyebrow">ACESSO RESTRITO</span><h2>Painel administrativo</h2><p>Gerencie registros e pontos de coleta cadastrados.</p></div>
   <div class="panel"><h3>Registros recebidos</h3><div id="admin-records" class="table-wrap">Carregando...</div></div>
   <div class="panel admin-add"><h3>Adicionar ponto de coleta</h3><form id="point-form" class="admin-form">
