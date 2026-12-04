@@ -1,9 +1,11 @@
-# EcoConecta — guia rápido
+# CICLUNE — guia rápido
+
+**Tecnologia que transforma o futuro.**
 
 Plataforma web responsiva para consulta de pontos de coleta de resíduos eletrônicos, registro de itens para descarte e acompanhamento de status.
 
 ## Arquivos principais
-- index.html: aplicação.
+- index.html: aplicação CICLUNE.
 - styles.css: identidade visual responsiva.
 - app.js: autenticação, registros, pontos e painel.
 - supabase/migrations/: migrações versionadas.
