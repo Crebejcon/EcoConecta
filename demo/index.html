@@ -2,12 +2,12 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>EcoConecta — Demonstração</title>
+<meta name="robots" content="noindex,nofollow"><title>CICLUNE — Demonstração</title>
 <style>
 :root{--bg:#091c18;--panel:#102820;--line:#315244;--green:#a5e6a0;--text:#f0f6ef;--muted:#a5b9ad}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,sans-serif;line-height:1.5}.wrap{max-width:1050px;margin:auto;padding:22px}.notice{background:#382e13;border:1px solid #806a27;color:#ffe7a1;padding:13px 16px;border-radius:10px;margin:10px 0 22px}.top{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}.brand{font-size:22px;font-weight:800}.brand span{color:var(--green)}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:19px;margin:14px 0}.card h2{font-size:18px;margin:0 0 12px}button,input,select,textarea{font:inherit;border-radius:8px;padding:10px;border:1px solid var(--line)}button{background:var(--green);color:#092119;font-weight:700;cursor:pointer}button.secondary{background:transparent;color:var(--text)}input,select,textarea{background:#081b17;color:var(--text);width:100%;margin:5px 0 12px}label{font-size:13px;color:var(--muted)}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tag{display:inline-block;border-radius:20px;background:#234d3b;color:var(--green);padding:3px 9px;font-size:12px}.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item p{margin:4px 0;color:var(--muted);font-size:13px}.hidden{display:none!important}.small{font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}footer{padding:24px 0;color:var(--muted);font-size:12px}@media(max-width:680px){.grid{grid-template-columns:1fr}.wrap{padding:15px}}
 </style></head>
 <body><main class="wrap">
-<header class="top"><div class="brand">♻ Eco<span>Conecta</span> <span class="tag">DEMO</span></div><div class="row"><span id="who" class="muted">Visitante</span><button id="switchRole" class="secondary">Alternar perfil: administrador</button></div></header>
+<header class="top"><div class="brand">♻ CICLUNE <span class="tag">DEMO</span></div><div class="row"><span id="who" class="muted">Visitante</span><button id="switchRole" class="secondary">Alternar perfil: administrador</button></div></header>
 <div class="notice"><strong>AMBIENTE DE DEMONSTRAÇÃO.</strong> Todos os nomes, endereços, usuários, registros e notificações abaixo são fictícios. Esta página funciona localmente no navegador e não se conecta ao Supabase, não envia e-mails e não grava dados reais.</div>
 <section class="card"><h2>Como a demonstração funciona</h2><div class="row"><span class="tag">1. Consulte locais</span><span class="tag">2. Registre eletrônico</span><span class="tag">3. Acompanhe histórico</span><span class="tag">4. Admin atualiza status</span><span class="tag">5. Notificação aparece</span></div><p class="muted small">Use o botão “Alternar perfil” para visualizar a experiência do cidadão e a área administrativa.</p></section>
 <div class="grid">
@@ -15,7 +15,7 @@
 <section class="card" id="citizen"><h2>Área do cidadão — usuário demonstrativo</h2><p class="muted small">Sessão simulada: Marina Exemplo (não é uma conta real).</p><form id="recordForm"><label>Tipo de eletrônico<select id="kind"><option>Celular</option><option>Notebook</option><option>Tablet</option><option>Monitor</option><option>Pilhas e baterias</option></select></label><label>Quantidade<input id="qty" type="number" min="1" max="20" value="1" required></label><label>Cidade<input id="city" value="Cidade Exemplo" required></label><label>Bairro<input id="neighborhood" value="Centro"></label><button>Enviar registro fictício</button></form><p id="message" class="muted small" aria-live="polite"></p><h2>Meu histórico</h2><div id="history"></div><h2>Notificações</h2><div id="notifications"></div></section>
 </div>
 <section class="card hidden" id="admin"><h2>Painel administrativo — simulação</h2><p class="muted small">O administrador pode alterar o status do registro demonstrativo. A ação gera uma notificação simulada ao cidadão.</p><div id="adminRecords"></div></section>
-<footer>EcoConecta · Demonstração comercial isolada · Dados sintéticos · Não usar como ambiente operacional.</footer>
+<footer>CICLUNE · Demonstração comercial isolada · Dados sintéticos · Não usar como ambiente operacional.</footer>
 </main>
 <script>
 const points=[
