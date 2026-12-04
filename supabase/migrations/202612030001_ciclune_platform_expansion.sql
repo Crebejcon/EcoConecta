@@ -197,7 +197,8 @@ using (organization_id is not null and exists (
   where m.organization_id = collection_points.organization_id
     and m.user_id = (select auth.uid())
 ));
-\n-- Organization managers may manage only their own organization's points.
+
+-- Organization managers may manage only their own organization's points.
 drop policy if exists "organization managers insert points" on public.collection_points;
 create policy "organization managers insert points" on public.collection_points for insert to authenticated
 with check (organization_id is not null and exists (
