@@ -1,7 +1,7 @@
-# Dossiê comercial — EcoConecta
+# Dossiê comercial — CICLUNE
 
 ## Posicionamento
-**EcoConecta — gestão digital do descarte responsável de eletrônicos.** Plataforma web para consultar pontos cadastrados, registrar eletrônicos e acompanhar solicitações.
+**CICLUNE — gestão digital do descarte responsável de eletrônicos.** Plataforma web para consultar pontos cadastrados, registrar eletrônicos e acompanhar solicitações.
 
 ## Problema e público
 Apoia cidadãos que buscam locais para descarte e organizações que precisam organizar registros e pontos de coleta. Público potencial: prefeituras, secretarias ambientais, consórcios, empresas de gestão de resíduos, cooperativas, varejistas, fabricantes, escolas, universidades e organizações socioambientais.
@@ -52,7 +52,7 @@ Apoia cidadãos que buscam locais para descarte e organizações que precisam or
 Não usar dados pessoais reais em apresentações públicas.
 
 ## Texto de apresentação
-O EcoConecta é uma plataforma digital voltada à organização do descarte responsável de resíduos eletrônicos. Oferece consulta de pontos cadastrados, registro de equipamentos e acompanhamento de solicitações, além de uma área administrativa para gestão de registros e locais. Pode ser adaptado à identidade visual e aos processos de municípios, empresas e instituições.
+O CICLUNE é uma plataforma digital voltada à organização do descarte responsável de resíduos eletrônicos. Oferece consulta de pontos cadastrados, registro de equipamentos e acompanhamento de solicitações, além de uma área administrativa para gestão de registros e locais. Pode ser adaptado à identidade visual e aos processos de municípios, empresas e instituições.
 
 ## Cuidados de venda
 Confirmar titularidade e licenças; não transferir contas pessoais, segredos ou dados de usuários; definir modalidade, exclusividade, suporte, custos e responsabilidades; validar pontos com operadores; completar documentos LGPD e contrato. Para setor público, observar os requisitos legais de contratação e evitar promessas não comprovadas.
