@@ -1,134 +1,58 @@
 # Dossiê comercial — EcoConecta
 
-## 1. Posicionamento
+## Posicionamento
+**EcoConecta — gestão digital do descarte responsável de eletrônicos.** Plataforma web para consultar pontos cadastrados, registrar eletrônicos e acompanhar solicitações.
 
-**EcoConecta — gestão digital do descarte responsável de eletrônicos.**
+## Problema e público
+Apoia cidadãos que buscam locais para descarte e organizações que precisam organizar registros e pontos de coleta. Público potencial: prefeituras, secretarias ambientais, consórcios, empresas de gestão de resíduos, cooperativas, varejistas, fabricantes, escolas, universidades e organizações socioambientais.
 
-Uma plataforma web que conecta cidadãos, organizações e operadores de coleta, oferecendo consulta de pontos de entrega, registro de eletrônicos e acompanhamento de solicitações.
+## Funcionalidades existentes
+- Cadastro e login por e-mail e senha.
+- Consulta e pesquisa de pontos ativos.
+- Registro de eletrônicos.
+- Histórico individual.
+- Notificações internas de atualização.
+- Painel administrativo para atualizar status e cadastrar pontos.
 
-## 2. Problema que resolve
+**Limitação:** esta versão comercial não possui recuperação de senha. Não inclui cálculo de impacto ambiental validado, comprovante de destinação final, integração com operadores ou relatórios ambientais exportáveis.
 
-Cidadãos nem sempre sabem onde entregar equipamentos eletrônicos sem uso. Organizações que recebem esses materiais podem precisar de um canal digital para organizar solicitações, acompanhar etapas e divulgar locais de coleta.
+## Modelos de negócio
+1. Licença de uso com prazo e escopo definidos.
+2. Implantação personalizada em contas do comprador.
+3. Cessão dos direitos patrimoniais que o vendedor efetivamente detenha, com ativos incluídos/excluídos definidos.
+4. Serviço gerenciado, se contratado separadamente, com SLA, suporte e custos.
 
-O EcoConecta reúne essas etapas em uma experiência web simples.
+## O que está preparado
+- Demonstração fictícia isolada em demo/index.html.
+- Documentação técnica, auditoria e resultado dos testes.
+- Política de Privacidade e Termos de Uso em minuta.
+- Minuta-base de contrato comercial.
+- Procedimento de backup/restauração.
+- Checklist e guia de entrega ao comprador.
 
-## 3. Público comprador
+## Limitações que devem ser informadas
+- MVP demonstrável, não sistema certificado ou homologado para operação crítica.
+- Sem recuperação de senha.
+- Aviso Supabase Advisor: proteção contra senhas vazadas desativada.
+- Backup/restauração ainda não executados/testados.
+- Minutas legais precisam dos dados do controlador e revisão jurídica.
+- Responsável informou que testou Android e computador e validou os pontos; banco confirma dois pontos ativos, mas confirmação operacional independente com os operadores deve ser mantida.
+- Sem pentest independente ou teste de carga.
 
-### Setor público
-- Prefeituras e secretarias de meio ambiente;
-- consórcios intermunicipais;
-- programas municipais de educação ambiental;
-- instituições públicas de ensino.
+## Roteiro de demonstração
+1. Apresentar a página inicial.
+2. Pesquisar pontos cadastrados.
+3. Criar conta de teste e entrar.
+4. Registrar um eletrônico fictício.
+5. Mostrar histórico e notificações.
+6. Demonstrar painel administrativo com conta autorizada.
+7. Mostrar a demonstração isolada com dados fictícios.
+8. Explicar implantação e personalização no ambiente do comprador.
 
-### Setor privado e terceiro setor
-- empresas de gestão de resíduos;
-- cooperativas e operadores de logística reversa;
-- redes varejistas e fabricantes;
-- universidades, escolas, ONGs e institutos;
-- empresas com programas ESG e responsabilidade socioambiental.
+Não usar dados pessoais reais em apresentações públicas.
 
-## 4. Proposta de valor
+## Texto de apresentação
+O EcoConecta é uma plataforma digital voltada à organização do descarte responsável de resíduos eletrônicos. Oferece consulta de pontos cadastrados, registro de equipamentos e acompanhamento de solicitações, além de uma área administrativa para gestão de registros e locais. Pode ser adaptado à identidade visual e aos processos de municípios, empresas e instituições.
 
-- Canal digital para orientar o descarte.
-- Cadastro e consulta de pontos de coleta.
-- Registro rastreável de solicitações de descarte.
-- Acompanhamento de status pelo cidadão.
-- Área administrativa para organizar registros.
-- Base para relatórios de operação e indicadores ambientais em futuras evoluções.
-
-**Importante:** a versão inspecionada não calcula impacto ambiental validado nem comprova destinação final. Esses recursos dependem de dados operacionais confiáveis e integração com operadores.
-
-## 5. Produto existente
-
-Na versão analisada:
-- autenticação por e-mail e senha;
-- consulta e pesquisa de pontos de coleta ativos;
-- cadastro de registros de eletrônicos;
-- histórico individual;
-- notificações de atualização;
-- painel administrativo para alterar status e cadastrar pontos.
-
-## 6. Modelos de comercialização
-
-### A. Licença de uso
-O cliente contrata o direito de usar a plataforma por prazo definido. O vendedor mantém a propriedade intelectual e presta suporte/atualizações conforme contrato.
-
-### B. Implantação personalizada
-Cobrança pela configuração da identidade visual, domínio, ambiente Supabase, treinamento, importação inicial de dados e adequação de fluxos.
-
-### C. Cessão ou venda integral
-Transferência dos direitos patrimoniais que efetivamente pertençam ao vendedor, código-fonte, documentação e ativos acordados. Deve especificar expressamente o que fica fora da transferência: serviços de terceiros, contas pessoais, marcas de terceiros, bibliotecas open-source e dados pessoais de usuários.
-
-### D. Serviço gerenciado
-Mensalidade para hospedagem, manutenção, suporte, monitoramento, cópias de segurança e operação técnica. Definir níveis de serviço, limites de uso e responsabilidades.
-
-## 7. Formação de preço
-
-Não fixar preço final antes de:
-- concluir a auditoria e correções;
-- definir escopo de cessão/licença;
-- estimar horas de implantação e suporte;
-- identificar custos de hospedagem, banco, domínio, e-mail e serviços externos;
-- definir volume de usuários, armazenamento e tráfego;
-- avaliar exclusividade, prazo, território e responsabilidade pós-venda.
-
-Preparar três propostas comparáveis: licença anual, implantação + mensalidade e cessão integral. Preço sob consulta até concluir o escopo.
-
-## 8. Diferenciais que podem ser desenvolvidos
-
-- Painel de indicadores por município/unidade.
-- Relatórios exportáveis para prestação de contas.
-- Gestão de operadores e pontos de coleta por região.
-- Comprovantes e histórico de entrega.
-- Integração com operadores de logística reversa.
-- Campanhas e calendário de coleta.
-- Acessibilidade e experiência mobile aprimoradas.
-- APIs e integrações institucionais.
-- Auditoria de alterações e trilha de responsabilidade.
-
-Esses itens são oportunidades futuras, não funcionalidades confirmadas na versão atual.
-
-## 9. Roteiro de demonstração (5 minutos)
-
-1. Abrir a página inicial e explicar o objetivo.
-2. Consultar os pontos de coleta e mostrar a pesquisa.
-3. Demonstrar cadastro/login em ambiente de homologação.
-4. Registrar um eletrônico de teste.
-5. Mostrar o histórico e o acompanhamento.
-6. Entrar como administrador e atualizar o status.
-7. Demonstrar cadastro de um ponto fictício claramente identificado como demonstração.
-8. Encerrar apresentando possibilidades de implantação para a organização.
-
-Não usar dados pessoais reais em demonstrações públicas.
-
-## 10. Texto curto de apresentação
-
-O EcoConecta é uma plataforma digital voltada à organização do descarte responsável de resíduos eletrônicos. A solução oferece um canal para consulta de pontos de coleta, registro de equipamentos e acompanhamento das solicitações, além de uma área administrativa para gestão dos registros e dos locais cadastrados.
-
-A proposta é apoiar municípios, empresas, instituições de ensino e operadores ambientais na aproximação com a população e na organização de iniciativas de descarte consciente. A implantação pode ser adaptada à identidade visual, à estrutura e aos processos de cada organização.
-
-## 11. Cuidados em vendas ao setor público
-
-- Não prometer conformidade legal ou resultados ambientais sem comprovação.
-- Preparar termo de referência e especificação técnica neutra, se solicitado.
-- Avaliar requisitos de contratação pública, pesquisa de preços e habilitação.
-- Definir quem será controlador e operador de dados pessoais.
-- Prever segurança, suporte, continuidade, portabilidade e encerramento contratual.
-- Não sugerir direcionamento indevido de contratação ou restrição artificial de concorrência.
-
-## 12. Materiais para uma proposta formal
-
-- apresentação institucional;
-- demonstração em ambiente de homologação;
-- escopo funcional e técnico;
-- arquitetura e requisitos de infraestrutura;
-- política de privacidade e termos;
-- plano de implantação;
-- cronograma e matriz de responsabilidades;
-- SLA e suporte;
-- proposta financeira;
-- minuta contratual e anexos de proteção de dados.
-
-## 13. Declaração de estado
-
-Até o fechamento das pendências descritas no relatório de auditoria, apresentar o EcoConecta como solução demonstrável em preparação para homologação, não como plataforma já validada para operação crítica ou conformidade regulatória integral.
+## Cuidados de venda
+Confirmar titularidade e licenças; não transferir contas pessoais, segredos ou dados de usuários; definir modalidade, exclusividade, suporte, custos e responsabilidades; validar pontos com operadores; completar documentos LGPD e contrato. Para setor público, observar os requisitos legais de contratação e evitar promessas não comprovadas.

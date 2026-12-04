@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main, commercial-readiness]
+    branches: [main, commercial-readiness, 'commercial-readiness-*']
 
 permissions:
   contents: read
