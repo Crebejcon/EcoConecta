@@ -25,7 +25,7 @@ assert.ok(html.includes('src="features.js"') && existsSync("features.js"), "feat
 assert.ok(html.includes('href="styles.css"'), "styles.css não está incluído");
 assert.ok(features.includes("data-map-point") && html.includes('id="point-map-frame"'), "Pré-visualização do mapa não está conectada");
 assert.ok(features.includes("menu-toggle") && css.includes(".menu-toggle") && css.includes("@media(max-width:760px)"), "Menu responsivo não está completamente conectado");
-assert.ok(!html.includes("\\\\n<section") && !html.includes("</div></div>\\\\n"), "HTML contém sequências literais de quebra de linha");
+assert.ok(!html.includes("\\n<section") && !html.includes("</div></div>\\n"), "HTML contém sequências literais de quebra de linha");
 assert.ok(js.includes("safeHttpUrl"), "Validação de URL externa ausente");
 assert.ok(!js.includes("resetPasswordForEmail") && !js.includes("PASSWORD_RECOVERY") && !js.includes("updateUser({password})"), "A recuperação de senha deve permanecer fora desta versão comercial");
 assert.ok(!html.includes("auth-reset") && !html.includes("Esqueci minha senha"), "A interface não deve oferecer recuperação de senha");
