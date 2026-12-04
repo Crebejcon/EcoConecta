@@ -147,15 +147,17 @@ create policy "admins manage memberships" on public.organization_memberships for
 using (private.is_admin()) with check (private.is_admin());
 
 drop policy if exists "public reads active partners" on public.partner_profiles;
-create policy "public reads active partners" on public.partner_profiles for select to anon, authenticated
-using (active = true or private.is_admin());
+drop policy if exists "authenticated reads partners" on public.partner_profiles;
+create policy "public reads active partners" on public.partner_profiles for select to anon using (active = true);
+create policy "authenticated reads partners" on public.partner_profiles for select to authenticated using (active = true or private.is_admin());
 drop policy if exists "admins manage partners" on public.partner_profiles;
 create policy "admins manage partners" on public.partner_profiles for all to authenticated
 using (private.is_admin()) with check (private.is_admin());
 
 drop policy if exists "public reads active challenges" on public.challenges;
-create policy "public reads active challenges" on public.challenges for select to anon, authenticated
-using (active = true or private.is_admin());
+drop policy if exists "authenticated reads challenges" on public.challenges;
+create policy "public reads active challenges" on public.challenges for select to anon using (active = true);
+create policy "authenticated reads challenges" on public.challenges for select to authenticated using (active = true or private.is_admin());
 drop policy if exists "admins manage challenges" on public.challenges;
 create policy "admins manage challenges" on public.challenges for all to authenticated
 using (private.is_admin()) with check (private.is_admin());
@@ -178,8 +180,9 @@ create policy "admins award rewards" on public.user_reward_ledger for insert to 
 with check (private.is_admin() and awarded_by = (select auth.uid()));
 
 drop policy if exists "public reads active plans" on public.subscription_plans;
-create policy "public reads active plans" on public.subscription_plans for select to anon, authenticated
-using (active = true or private.is_admin());
+drop policy if exists "authenticated reads plans" on public.subscription_plans;
+create policy "public reads active plans" on public.subscription_plans for select to anon using (active = true);
+create policy "authenticated reads plans" on public.subscription_plans for select to authenticated using (active = true or private.is_admin());
 drop policy if exists "admins manage plans" on public.subscription_plans;
 create policy "admins manage plans" on public.subscription_plans for all to authenticated
 using (private.is_admin()) with check (private.is_admin());
