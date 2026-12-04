@@ -67,7 +67,7 @@
   async function loadPlans(){
     const {data,error}=await db.from('subscription_plans').select('*').eq('active',true).order('sort_order');
     if(error){el('plan-list').innerHTML='<div class="empty-state">Soluções indisponíveis.</div>';return;}
-    el('plan-list').innerHTML=(data||[]).map(p=>'<article class="plan-card"><span class="eyebrow">CICLUNE PARA ORGANIZAÇÕES</span><h3>'+text(p.name)+'</h3><p>'+text(p.description)+'</p><div class="plan-price">Sob consulta</div><ul>'+((p.features||[]).map(v=>'<li>'+text(v)+'</li>').join(''))+'</ul><a class="btn btn-outline" href="mailto:contato@ciclune.com.br?subject='+encodeURIComponent('Interesse no plano '+p.name)+'">Tenho interesse</a></article>').join('');
+    el('plan-list').innerHTML=(data||[]).map(p=>'<article class="plan-card"><span class="eyebrow">CICLUNE PARA ORGANIZAÇÕES</span><h3>'+text(p.name)+'</h3><p>'+text(p.description)+'</p><div class="plan-price">Sob consulta</div><ul>'+((p.features||[]).map(v=>'<li>'+text(v)+'</li>').join(''))+'</ul><span class="plan-contact">Disponível sob consulta</span></article>').join('');
   }
   async function loadAnalytics(){
     if(!isAdmin)return;
