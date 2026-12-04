@@ -166,7 +166,7 @@ using (private.is_admin()) with check (private.is_admin());
 
 drop policy if exists "users join own challenges" on public.challenge_participations;
 create policy "users join own challenges" on public.challenge_participations for insert to authenticated
-with check (user_id = (select auth.uid()) and progress = 0 and completed_at is null);
+with check (user_id = (select auth.uid()) and progress = 0 and completed_at is null and exists (select 1 from public.challenges c where c.id = challenge_id and c.active = true));
 drop policy if exists "users read own participation" on public.challenge_participations;
 create policy "users read own participation" on public.challenge_participations for select to authenticated
 using (user_id = (select auth.uid()) or private.is_admin());
