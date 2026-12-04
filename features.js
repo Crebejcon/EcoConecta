@@ -34,7 +34,7 @@
     el('points-list').innerHTML=list.length?list.map(p=>{
       const fallback='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([p.name,p.address,p.city].filter(Boolean).join(', '));
       const map=safeHttpUrl(p.map_url)||fallback;
-      return '<article class="point-card"><h3>'+text(p.name)+'</h3><p>⌖ '+text([p.address,p.neighborhood,p.city].filter(Boolean).join(', '))+'</p><p>♻ '+text(p.materials||'Consulte os materiais aceitos no local')+'</p><a target="_blank" rel="noopener noreferrer" href="'+text(map)+'">Ver localização ↗</a><button type="button" class="report-point" data-report-point="'+text(p.id)+'">Informar problema</button></article>';
+      return '<article class="point-card"><h3>'+text(p.name)+'</h3><p>⌖ '+text([p.address,p.neighborhood,p.city].filter(Boolean).join(', '))+'</p><p>♻ '+text(p.materials||'Consulte os materiais aceitos no local')+'</p><a target="_blank" rel="noopener noreferrer" href="'+text(map)+'">Ver localização ↗</a><button type="button" class="map-point" data-map-point="'+text(p.id)+'">Mostrar no mapa</button><button type="button" class="report-point" data-report-point="'+text(p.id)+'">Informar problema</button></article>';
     }).join(''):'<div class="empty-state">Nenhum ponto encontrado com esses filtros.</div>';
   }
   async function refreshPointsExtended(){await loadPoints();populatePointFilters();renderFilteredPoints();}
