@@ -135,7 +135,7 @@ create policy "public reads active organizations" on public.organizations for se
 drop policy if exists "organizations read public or member" on public.organizations;
 create policy "organizations read public or member" on public.organizations for select to authenticated
 using (status = 'active' or private.is_admin() or exists (
-  select 1 from public.organization_memberships m where m.organization_id = id and m.user_id = (select auth.uid())
+  select 1 from public.organization_memberships m where m.organization_id = organizations.id and m.user_id = (select auth.uid())
 ));
 drop policy if exists "admins manage organizations" on public.organizations;
 create policy "admins manage organizations" on public.organizations for all to authenticated
