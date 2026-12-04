@@ -31,6 +31,10 @@ O cadastro público cria usuário comum. A promoção de administrador exige ace
 - Registro de eletrônicos e histórico individual.
 - Notificações internas.
 - Painel administrativo para registros e pontos.
+- Filtros por cidade e material, e guia de descarte.
+- Denúncias de pontos, desafios e recompensas de sustentabilidade.
+- Indicadores administrativos e exportação CSV/relatório para PDF.
+- Cadastro de parceiros e estrutura multi-organização com identidade por URL.
 
 ## Limitações conhecidas
 - Esta versão comercial não oferece recuperação de senha. O usuário deve guardar a senha.
@@ -40,4 +44,4 @@ O cadastro público cria usuário comum. A promoção de administrador exige ace
 - Backup e restauração precisam ser executados e testados pelo comprador em ambiente separado.
 - A versão web não é um aplicativo Android publicado.
 
-Consulte docs/GUIA-ENTREGA-COMPRADOR.md e docs/PROCEDIMENTO-BACKUP-RESTAURACAO.md antes de implantar.
+Consulte docs/RECURSOS-DA-PLATAFORMA.md, docs/GUIA-ENTREGA-COMPRADOR.md e docs/PROCEDIMENTO-BACKUP-RESTAURACAO.md antes de implantar.
