@@ -1,7 +1,7 @@
 # Resultado dos testes técnicos — CICLUNE
 
 **Atualização documental:** 3 de dezembro de 2026  
-**Branch desta preparação:** commercial-readiness-20261203  
+**Branch desta preparação:** rebrand-ciclune  
 **Projeto Supabase:** ienmjergjkcytnvpfkkj
 
 ## 1. Testes de segurança do banco documentados como aprovados
@@ -22,7 +22,7 @@ Os testes transacionais foram revertidos/limpos e não equivalem a pentest indep
 
 ## 2. Testes de interface informados pelo responsável
 
-O responsável pelo projeto informou ter testado o site em Android e computador e ter validado os pontos de coleta. A consulta atual ao banco confirma dois pontos ativos cadastrados em Paraíso do Tocantins: Ecoponto Municipal e Sesc Paraíso. A validação operacional com cada operador não foi verificada independentemente nesta revisão.
+O responsável pelo projeto informou ter testado o site em Android e computador e ter validado os pontos de coleta. Consulta SQL em 3 de dezembro de 2026 confirmou **15 pontos ativos**, todos com link de localização cadastrado. A validação operacional com cada operador não foi verificada independentemente nesta revisão.
 
 ## 3. Estado da versão comercial
 
