@@ -89,6 +89,7 @@
     const {data,error}=await db.from('organizations').select('id,name,slug,plan_code,status,created_at').order('created_at',{ascending:false});
     if(error){el('organization-list').textContent='Não foi possível carregar organizações.';return;}
     const selector=el('point-organization');if(selector){const previous=selector.value;selector.innerHTML='<option value="">CICLUNE geral</option>'+(data||[]).filter(o=>o.status==='active').map(o=>'<option value="'+text(o.id)+'">'+text(o.name)+'</option>').join('');selector.value=previous;}
+    const memberSelector=el('member-org-admin');if(memberSelector){const oldMember=memberSelector.value;memberSelector.innerHTML=(data||[]).filter(o=>o.status==='active').map(o=>'<option value="'+text(o.id)+'">'+text(o.name)+'</option>').join('');memberSelector.value=oldMember;}
     el('organization-list').innerHTML=(data||[]).length?'<div class="table-wrap"><table><thead><tr><th>Organização</th><th>Plano</th><th>Status</th><th>Identificador</th></tr></thead><tbody>'+(data||[]).map(o=>'<tr><td>'+text(o.name)+'</td><td>'+text(o.plan_code)+'</td><td>'+text(o.status)+'</td><td>'+text(o.slug)+'</td></tr>').join('')+'</tbody></table></div>':'<p class="muted">Nenhuma organização cadastrada.</p>';
   }
 
