@@ -1,4 +1,4 @@
-# Guia de entrega técnica ao comprador — EcoConecta
+# Guia de entrega técnica ao comprador — CICLUNE
 
 ## 1. Princípio de transferência segura
 A entrega transfere somente código e direitos expressamente negociados, não contas pessoais do vendedor. O comprador deverá assumir os serviços em contas próprias.
