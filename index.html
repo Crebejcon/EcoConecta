@@ -21,11 +21,12 @@
   <link rel="stylesheet" href="styles.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="app.js"></script>
+  <script defer src="features.js"></script>
 </head>
 <body>
 <header class="topbar">
   <a class="brand" href="#"><img class="brand-symbol" src="ciclune-symbol.svg" alt=""><span class="brand-name">CICLUNE</span></a>
-  <nav><a href="#como-funciona">Como funciona</a><a href="#pontos">Pontos de coleta</a></nav>
+  <nav><a href="#como-funciona">Como funciona</a><a href="#pontos">Pontos de coleta</a><a href="#guia-descarte">Guia</a><a href="#comunidade">Desafios</a></nav>
   <div class="account-actions"><button class="btn btn-ghost" id="login-open">Entrar</button><button class="btn btn-primary" id="signup-open">Criar conta</button><button class="btn btn-ghost hidden" id="logout-btn">Sair</button></div>
 </header>
 <main>
@@ -46,9 +47,36 @@
 </section>
 <section class="section points-section" id="pontos">
   <div class="section-heading row-heading"><div><span class="eyebrow">DESCARTE PERTO DE VOCÊ</span><h2>Pontos de coleta</h2><p>Consulte os locais cadastrados na plataforma.</p></div><button class="btn btn-outline" id="refresh-points">↻ Atualizar</button></div>
-  <div class="search-row"><input id="point-search" type="search" placeholder="Pesquise por cidade, bairro ou nome do local"><span id="points-count" class="muted"></span></div>
+  <div class="search-row point-filters"><input id="point-search" type="search" placeholder="Pesquise por cidade, bairro ou nome do local"><select id="point-city-filter" aria-label="Filtrar por cidade"><option value="">Todas as cidades</option></select><select id="point-material-filter" aria-label="Filtrar por material"><option value="">Todos os materiais</option></select><span id="points-count" class="muted"></span></div>
   <div id="points-list" class="point-grid"><div class="empty-state">Carregando pontos de coleta...</div></div>
 </section>
+
+<section class="section guides-section" id="guia-descarte">
+  <div class="section-heading"><span class="eyebrow">DESCARTE RESPONSÁVEL</span><h2>Guia de descarte</h2><p>Veja como preparar diferentes materiais antes de encaminhá-los a um ponto de coleta.</p></div>
+  <div class="guide-tools"><input id="guide-search" type="search" placeholder="Buscar material ou orientação"><div class="guide-grid" id="guide-list">
+    <article class="guide-card" data-guide="celular smartphone telefone"><span>📱</span><h3>Celulares e tablets</h3><p>Apague seus dados, remova chips e cartões de memória e, se possível, entregue o aparelho inteiro.</p></article>
+    <article class="guide-card" data-guide="pilhas baterias"><span>🔋</span><h3>Pilhas e baterias</h3><p>Não perfure, esmague ou descarte no lixo comum. Isole terminais expostos com fita não condutiva.</p></article>
+    <article class="guide-card" data-guide="computador notebook pc"><span>💻</span><h3>Computadores</h3><p>Faça cópia dos arquivos e apague dados pessoais. Separe acessórios quando o ponto orientar.</p></article>
+    <article class="guide-card" data-guide="cabos carregadores fios"><span>🔌</span><h3>Cabos e carregadores</h3><p>Enrole sem apertar e evite misturar com resíduos orgânicos ou líquidos.</p></article>
+    <article class="guide-card" data-guide="televisão monitor tela"><span>🖥️</span><h3>TVs e monitores</h3><p>Transporte com cuidado para evitar quebra de telas. Confirme antes se o ponto recebe esse tipo de equipamento.</p></article>
+    <article class="guide-card" data-guide="eletrodoméstico eletrônico outro"><span>♻️</span><h3>Outros eletrônicos</h3><p>Consulte o ponto de coleta antes de levar itens grandes ou que contenham componentes especiais.</p></article>
+  </div></div>
+  <p class="muted guide-disclaimer">As orientações são gerais. As regras de recebimento variam conforme o operador e o ponto de coleta; confirme antes de se deslocar.</p>
+</section>
+<section class="section community-section" id="comunidade">
+  <div class="section-heading"><span class="eyebrow">PARTICIPAÇÃO</span><h2>Desafios sustentáveis</h2><p>Participe de ações e acompanhe suas conquistas na plataforma.</p></div>
+  <div class="challenge-grid" id="challenge-list"><div class="empty-state">Carregando desafios...</div></div>
+  <div class="community-lower">
+    <div class="panel"><h3>Minha pontuação</h3><strong class="eco-score" id="eco-score">—</strong><p class="muted" id="eco-score-caption">Entre na sua conta para consultar seus pontos.</p><div id="reward-history"></div></div>
+    <div class="panel"><h3>Parceiros CICLUNE</h3><div id="partner-list" class="partner-list"><p class="muted">Carregando parceiros...</p></div></div>
+  </div>
+</section>
+<section class="section plans-section" id="solucoes">
+  <div class="section-heading"><span class="eyebrow">PARA ORGANIZAÇÕES</span><h2>Uma plataforma que acompanha sua operação</h2><p>Estrutura preparada para diferentes portes e operações, com identidade própria por organização.</p></div>
+  <div class="plan-grid" id="plan-list"><div class="empty-state">Carregando soluções...</div></div>
+  <div class="panel api-panel"><div><span class="eyebrow">INTEGRAÇÃO</span><h3>API e conexões externas</h3><p class="muted">A CICLUNE utiliza a API REST do Supabase com autenticação e políticas de acesso. Integrações privadas devem usar credenciais próprias no servidor — nunca exponha chaves secretas no navegador.</p></div><button class="btn btn-outline" id="api-docs-btn" type="button">Ver documentação da API ↗</button></div>
+</section>
+
 <section class="section dashboard hidden" id="user-area">
   <div class="section-heading"><span class="eyebrow">SUA CONTA</span><h2>Área do usuário</h2><p>Registre um eletrônico e acompanhe seu histórico.</p></div>
   <div class="dashboard-grid">
@@ -72,6 +100,19 @@
   <div class="panel admin-add"><h3>Adicionar ponto de coleta</h3><form id="point-form" class="admin-form">
     <label>Nome<input id="point-name" required maxlength="120"></label><label>Cidade<input id="point-city" required maxlength="80"></label><label>Bairro<input id="point-neighborhood" maxlength="80"></label><label>Endereço<input id="point-address" required maxlength="180"></label><label>Materiais aceitos<input id="point-materials" placeholder="Celulares, pilhas, computadores..." maxlength="250"></label><label>Link de localização (opcional)<input id="point-url" type="url" placeholder="https://maps.google.com/..."></label><button class="btn btn-primary" type="submit">Adicionar ponto</button>
   </form><p class="form-message" id="point-message" role="status"></p></div>
+
+  <div class="admin-extra-grid">
+    <div class="panel"><div class="panel-title"><h3>Visão geral</h3><button class="text-button" id="refresh-analytics">Atualizar</button></div><div class="analytics-grid" id="analytics-grid"><div class="stat-tile"><strong>—</strong><span>Usuários</span></div><div class="stat-tile"><strong>—</strong><span>Descartes</span></div><div class="stat-tile"><strong>—</strong><span>Pontos ativos</span></div><div class="stat-tile"><strong>—</strong><span>Denúncias pendentes</span></div></div><p class="muted">Indicadores calculados a partir dos registros existentes.</p></div>
+    <div class="panel"><h3>Exportar relatórios</h3><p class="muted">Baixe dados administrativos em CSV ou gere uma versão para impressão/PDF.</p><div class="export-actions"><button class="btn btn-primary" id="export-csv">Exportar CSV</button><button class="btn btn-outline" id="export-pdf">Relatório PDF</button></div><p class="form-message" id="export-message" role="status"></p></div>
+  </div>
+  <div class="panel"><div class="panel-title"><h3>Denúncias de pontos</h3><button class="text-button" id="refresh-reports">Atualizar</button></div><div id="admin-reports" class="table-wrap"><p class="muted">Carregando denúncias...</p></div></div>
+  <div class="admin-extra-grid">
+    <div class="panel"><h3>Criar desafio</h3><form id="challenge-form" class="admin-form"><label>Título<input id="challenge-title" required maxlength="120"></label><label>Meta (ações)<input id="challenge-target" type="number" min="1" max="10000" value="1" required></label><label>Pontos de recompensa<input id="challenge-reward" type="number" min="0" max="100000" value="10" required></label><label>Descrição<textarea id="challenge-description" maxlength="1000" required></textarea></label><button class="btn btn-primary" type="submit">Publicar desafio</button></form><p class="form-message" id="challenge-message"></p></div>
+    <div class="panel"><h3>Cadastrar parceiro</h3><form id="partner-form" class="admin-form"><label>Nome<input id="partner-name" required maxlength="120"></label><label>Categoria<input id="partner-category" value="Parceiro" required maxlength="80"></label><label>Cidade<input id="partner-city" maxlength="80"></label><label>Site<input id="partner-url" type="url" placeholder="https://..."></label><label>Descrição<textarea id="partner-description" maxlength="600"></textarea></label><button class="btn btn-primary" type="submit">Adicionar parceiro</button></form><p class="form-message" id="partner-message"></p></div>
+  </div>
+  <div class="panel"><h3>Organizações e operações</h3><p class="muted">Cadastre uma organização para preparar a operação multiempresa. O responsável precisa ter uma conta CICLUNE existente.</p><form id="organization-form" class="admin-form"><label>Nome da organização<input id="org-name" required maxlength="120"></label><label>Identificador (slug)<input id="org-slug" required pattern="[a-z0-9-]{3,60}" placeholder="cooperativa-exemplo"></label><label>E-mail do responsável<input id="org-owner-email" type="email" required></label><label>Plano<select id="org-plan"><option value="free">Inicial</option><option value="starter">Essencial</option><option value="pro">Profissional</option><option value="enterprise">Empresarial</option></select></label><label>Descrição<textarea id="org-description" maxlength="1000"></textarea></label><button class="btn btn-primary" type="submit">Criar organização</button></form><p class="form-message" id="org-message"></p><div id="organization-list"></div></div>
+  <div class="panel"><h3>Conceder pontos de sustentabilidade</h3><form id="reward-form" class="admin-form"><label>E-mail do usuário<input id="reward-email" type="email" required></label><label>Pontos (+/-)<input id="reward-points" type="number" min="-100000" max="100000" required></label><label>Motivo<input id="reward-reason" required maxlength="240"></label><button class="btn btn-primary" type="submit">Registrar pontuação</button></form><p class="form-message" id="reward-message"></p></div>
+
 </section>
 </main>
 <footer><a class="brand" href="#"><img class="brand-symbol" src="ciclune-symbol.svg" alt=""><span class="brand-name">CICLUNE</span></a><p>Tecnologia que transforma o futuro.</p><small>© <span id="year"></span> CICLUNE</small></footer>
@@ -79,5 +120,6 @@
   <form id="auth-form"><label id="name-wrap" class="hidden">Nome<input id="auth-name" maxlength="100" autocomplete="name"></label><label id="auth-email-wrap">E-mail<input id="auth-email" type="email" required autocomplete="email"></label><label id="password-wrap">Senha<input id="auth-password" type="password" minlength="8" required autocomplete="current-password"></label><button class="btn btn-primary full" id="auth-submit" type="submit">Entrar</button><p id="auth-message" class="form-message" role="status"></p></form>
   <button class="text-button switch-auth" id="auth-switch">Ainda não tem conta? Criar conta</button>
 </div></div>
+<div class="modal hidden" id="report-modal" role="dialog" aria-modal="true" aria-labelledby="report-title"><div class="modal-card"><button class="modal-close" id="report-close" aria-label="Fechar">×</button><span class="eyebrow">AJUDE A MANTER OS DADOS ATUALIZADOS</span><h2 id="report-title">Informar problema no ponto</h2><form id="report-form"><input type="hidden" id="report-point-id"><label>Motivo<select id="report-reason" required><option>Endereço incorreto</option><option>Local fechado</option><option>Não recebe esse material</option><option>Dados desatualizados</option><option>Outro</option></select></label><label>Detalhes<textarea id="report-description" required minlength="5" maxlength="1200" rows="4" placeholder="Conte o que precisa ser corrigido..."></textarea></label><button class="btn btn-primary full" type="submit">Enviar denúncia</button><p class="form-message" id="report-message"></p></form></div></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body></html>
