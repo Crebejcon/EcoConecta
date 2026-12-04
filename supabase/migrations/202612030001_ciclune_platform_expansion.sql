@@ -130,6 +130,8 @@ drop policy if exists "admins manage reports" on public.collection_point_reports
 create policy "admins manage reports" on public.collection_point_reports for update to authenticated
 using (private.is_admin()) with check (private.is_admin());
 
+drop policy if exists "public reads active organizations" on public.organizations;
+create policy "public reads active organizations" on public.organizations for select to anon using (status = 'active');
 drop policy if exists "organizations read public or member" on public.organizations;
 create policy "organizations read public or member" on public.organizations for select to authenticated
 using (status = 'active' or private.is_admin() or exists (
@@ -222,7 +224,7 @@ from public, anon, authenticated;
 grant select on public.collection_point_reports to authenticated;
 grant insert (point_id,reporter_id,reason,description) on public.collection_point_reports to authenticated;
 grant update (status,reviewed_by,reviewed_at) on public.collection_point_reports to authenticated;
-grant select on public.organizations, public.organization_memberships to authenticated;
+grant select on public.organizations to anon, authenticated;\ngrant select on public.organization_memberships to authenticated;
 grant select, insert, update, delete on public.organizations, public.organization_memberships to authenticated;
 grant select on public.partner_profiles, public.challenges, public.subscription_plans to anon, authenticated;
 grant insert, update, delete on public.partner_profiles, public.challenges, public.subscription_plans to authenticated;
