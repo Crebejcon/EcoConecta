@@ -1,12 +1,12 @@
-# Relatório de auditoria técnica e preparação comercial — EcoConecta
+# Relatório de auditoria técnica e preparação comercial — CICLUNE
 
 **Atualização:** 3 de dezembro de 2026  
-**Repositório:** https://github.com/Crebejcon/EcoConecta  
+**Repositório:** https://github.com/Crebejcon/CICLUNE  
 **Branch desta preparação:** commercial-readiness-20261203  
 **Projeto Supabase:** ienmjergjkcytnvpfkkj
 
 ## 1. Resumo executivo
-O EcoConecta é uma aplicação web em HTML, CSS e JavaScript integrada ao Supabase. Oferece cadastro/login, consulta de pontos, registro de eletrônicos, histórico, notificações internas e painel administrativo.
+O CICLUNE é uma aplicação web em HTML, CSS e JavaScript integrada ao Supabase. Oferece cadastro/login, consulta de pontos, registro de eletrônicos, histórico, notificações internas e painel administrativo.
 
 **Classificação comercial:** MVP demonstrável, apto a apresentação e negociação com limitações explicitadas. Não é sistema certificado, não passou por pentest independente e não deve ser anunciado como pronto para operação crítica ou juridicamente homologado.
 
@@ -45,4 +45,4 @@ Não declarar como concluídos: pentest independente, teste de carga, backup/res
 Foram preparados: Política de Privacidade preliminar, Termos de Uso preliminares, minuta-base de contrato, procedimento de backup/restauração, dossiê comercial, resultado de testes e guia de transferência. As minutas exigem preenchimento pelo controlador/partes e revisão jurídica antes de uso definitivo.
 
 ## 7. Conclusão
-O EcoConecta pode ser apresentado e negociado como MVP demonstrável. A entrega final deve incluir código, migrações, documentação e demonstração, sem contas pessoais, segredos ou dados pessoais de usuários. A implantação no comprador deverá incluir revisão das configurações, backup e restauração testados em ambiente separado, documentos legais completos e aceite contratual.
+O CICLUNE pode ser apresentado e negociado como MVP demonstrável. A entrega final deve incluir código, migrações, documentação e demonstração, sem contas pessoais, segredos ou dados pessoais de usuários. A implantação no comprador deverá incluir revisão das configurações, backup e restauração testados em ambiente separado, documentos legais completos e aceite contratual.
