@@ -1,4 +1,4 @@
-# Termos de Uso — EcoConecta
+# Termos de Uso — CICLUNE
 
 Minuta correspondente à página termos.html. Preencher nome, CPF/CNPJ, endereço e contato do operador antes de publicar.
 

@@ -1,12 +1,12 @@
-# Relatório de auditoria técnica e preparação comercial — EcoConecta
+# Relatório de auditoria técnica e preparação comercial — CICLUNE
 
 **Atualização:** 3 de dezembro de 2026  
 **Repositório:** https://github.com/Crebejcon/EcoConecta  
-**Branch desta preparação:** commercial-readiness-20261203  
+**Branch desta preparação:** rebrand-ciclune  
 **Projeto Supabase:** ienmjergjkcytnvpfkkj
 
 ## 1. Resumo executivo
-O EcoConecta é uma aplicação web em HTML, CSS e JavaScript integrada ao Supabase. Oferece cadastro/login, consulta de pontos, registro de eletrônicos, histórico, notificações internas e painel administrativo.
+O CICLUNE é uma aplicação web em HTML, CSS e JavaScript integrada ao Supabase. Oferece cadastro/login, consulta de pontos, registro de eletrônicos, histórico, notificações internas e painel administrativo.
 
 **Classificação comercial:** MVP demonstrável, apto a apresentação e negociação com limitações explicitadas. Não é sistema certificado, não passou por pentest independente e não deve ser anunciado como pronto para operação crítica ou juridicamente homologado.
 
@@ -30,7 +30,7 @@ Limitações:
 - Não houve varredura independente completa de todos os históricos, artefatos e segredos do repositório. Não inserir service_role/secret key em frontend ou pacote público.
 
 ## 4. Pontos de coleta
-A consulta atual do banco retornou dois pontos ativos: Ecoponto Municipal e Sesc Paraíso, ambos em Paraíso do Tocantins. O responsável informou que os pontos foram validados. A confirmação independente com cada operador, incluindo materiais, horários e autorização, não foi realizada nesta revisão. Não prometer coleta ou destinação final sem confirmação operacional.
+Consulta SQL de 3 de dezembro de 2026 confirmou **15 pontos ativos**, e os 15 possuem link de localização cadastrado. A consulta confirma registros no banco, não funcionamento atual, horário, materiais aceitos ou autorização de cada operador. Antes de uma operação comercial, confirmar essas informações com os responsáveis pelos locais.
 
 ## 5. Testes e evidências
 - Testes transacionais SQL de RLS, isolamento, autoelevação, registros e operações administrativas documentados como aprovados.
@@ -45,4 +45,4 @@ Não declarar como concluídos: pentest independente, teste de carga, backup/res
 Foram preparados: Política de Privacidade preliminar, Termos de Uso preliminares, minuta-base de contrato, procedimento de backup/restauração, dossiê comercial, resultado de testes e guia de transferência. As minutas exigem preenchimento pelo controlador/partes e revisão jurídica antes de uso definitivo.
 
 ## 7. Conclusão
-O EcoConecta pode ser apresentado e negociado como MVP demonstrável. A entrega final deve incluir código, migrações, documentação e demonstração, sem contas pessoais, segredos ou dados pessoais de usuários. A implantação no comprador deverá incluir revisão das configurações, backup e restauração testados em ambiente separado, documentos legais completos e aceite contratual.
+O CICLUNE pode ser apresentado e negociado como MVP demonstrável. A entrega final deve incluir código, migrações, documentação e demonstração, sem contas pessoais, segredos ou dados pessoais de usuários. A implantação no comprador deverá incluir revisão das configurações, backup e restauração testados em ambiente separado, documentos legais completos e aceite contratual.

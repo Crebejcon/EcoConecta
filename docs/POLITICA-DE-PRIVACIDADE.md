@@ -1,4 +1,4 @@
-# Política de Privacidade — EcoConecta
+# Política de Privacidade — CICLUNE
 
 Minuta correspondente à página privacidade.html. Atualizada em 3 de dezembro de 2026.
 

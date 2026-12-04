@@ -1,7 +1,7 @@
-# Dossiê comercial — EcoConecta
+# Dossiê comercial — CICLUNE
 
 ## Posicionamento
-**EcoConecta — gestão digital do descarte responsável de eletrônicos.** Plataforma web para consultar pontos cadastrados, registrar eletrônicos e acompanhar solicitações.
+**CICLUNE — Tecnologia que transforma o futuro.** Plataforma web para consultar pontos cadastrados, registrar eletrônicos e acompanhar solicitações.
 
 ## Problema e público
 Apoia cidadãos que buscam locais para descarte e organizações que precisam organizar registros e pontos de coleta. Público potencial: prefeituras, secretarias ambientais, consórcios, empresas de gestão de resíduos, cooperativas, varejistas, fabricantes, escolas, universidades e organizações socioambientais.
@@ -13,6 +13,7 @@ Apoia cidadãos que buscam locais para descarte e organizações que precisam or
 - Histórico individual.
 - Notificações internas de atualização.
 - Painel administrativo para atualizar status e cadastrar pontos.
+- 15 pontos ativos cadastrados no banco na consulta de 3 de dezembro de 2026, todos com link de localização.
 
 **Limitação:** esta versão comercial não possui recuperação de senha. Não inclui cálculo de impacto ambiental validado, comprovante de destinação final, integração com operadores ou relatórios ambientais exportáveis.
 
@@ -36,7 +37,7 @@ Apoia cidadãos que buscam locais para descarte e organizações que precisam or
 - Aviso Supabase Advisor: proteção contra senhas vazadas desativada.
 - Backup/restauração ainda não executados/testados.
 - Minutas legais precisam dos dados do controlador e revisão jurídica.
-- Responsável informou que testou Android e computador e validou os pontos; banco confirma dois pontos ativos, mas confirmação operacional independente com os operadores deve ser mantida.
+- Os 15 pontos estão cadastrados e têm links de localização; confirmar materiais, horários e autorização com cada operador antes de anunciar disponibilidade de recebimento.
 - Sem pentest independente ou teste de carga.
 
 ## Roteiro de demonstração
@@ -52,7 +53,7 @@ Apoia cidadãos que buscam locais para descarte e organizações que precisam or
 Não usar dados pessoais reais em apresentações públicas.
 
 ## Texto de apresentação
-O EcoConecta é uma plataforma digital voltada à organização do descarte responsável de resíduos eletrônicos. Oferece consulta de pontos cadastrados, registro de equipamentos e acompanhamento de solicitações, além de uma área administrativa para gestão de registros e locais. Pode ser adaptado à identidade visual e aos processos de municípios, empresas e instituições.
+O CICLUNE é uma plataforma digital voltada à organização do descarte responsável de resíduos eletrônicos. Oferece consulta de pontos cadastrados, registro de equipamentos e acompanhamento de solicitações, além de uma área administrativa para gestão de registros e locais. Pode ser adaptado à identidade visual e aos processos de municípios, empresas e instituições.
 
 ## Cuidados de venda
 Confirmar titularidade e licenças; não transferir contas pessoais, segredos ou dados de usuários; definir modalidade, exclusividade, suporte, custos e responsabilidades; validar pontos com operadores; completar documentos LGPD e contrato. Para setor público, observar os requisitos legais de contratação e evitar promessas não comprovadas.
