@@ -98,7 +98,8 @@
     if(error){el('challenge-participants').textContent='Não foi possível carregar participantes.';return;}
     el('challenge-participants').innerHTML=(data||[]).length?'<table><thead><tr><th>Desafio</th><th>Participante</th><th>Progresso</th><th>Situação</th><th>Ação</th></tr></thead><tbody>'+(data||[]).map(p=>'<tr><td>'+text(p.challenges?.title)+'</td><td>'+text(p.profiles?.full_name||p.profiles?.email)+'</td><td>'+text(p.progress)+' / '+text(p.challenges?.target_count)+'</td><td>'+(p.completed_at?'Concluído':'Em andamento')+'</td><td>'+(p.completed_at?'—':'<button class="text-button complete-challenge" data-participation="'+text(p.id)+'" data-user="'+text(p.user_id)+'" data-target="'+text(p.challenges?.target_count)+'" data-points="'+text(p.challenges?.reward_points)+'" data-title="'+text(p.challenges?.title)+'">Concluir e premiar</button>')+'</td></tr>').join('')+'</tbody></table>':'<p class="muted">Ainda não há participantes inscritos.</p>';
   }
-\n  async function loadAdminExtended(){if(!isAdmin)return;await Promise.all([loadAnalytics(),loadReports(),loadOrganizations(),loadChallengeParticipants()]);}
+
+  async function loadAdminExtended(){if(!isAdmin)return;await Promise.all([loadAnalytics(),loadReports(),loadOrganizations(),loadChallengeParticipants()]);}
   async function exportAdminCsv(){
     if(!isAdmin)return;
     setMessage('export-message','Preparando exportação...');
@@ -168,7 +169,8 @@
     if(myOrganizations.some(o=>o.organization_id===old))select.value=old;
     await loadOrgPoints();
   }
-\n  async function initEvents(){
+
+  async function initEvents(){
     if(extendedReady)return;extendedReady=true;
     el('point-city-filter')?.addEventListener('change',renderFilteredPoints);
     el('point-material-filter')?.addEventListener('change',renderFilteredPoints);
@@ -183,14 +185,18 @@
       if(error){setMessage('report-message','Não foi possível enviar. Tente novamente.',true);return;}
       setMessage('report-message','Denúncia enviada para análise.');toast('Obrigado por ajudar a atualizar a CICLUNE.');setTimeout(()=>show('report-modal',false),1100);
     });
-    el('member-org-select')?.addEventListener('change',loadOrgPoints);\n    el('org-points-list')?.addEventListener('click',async e=>{const b=e.target.closest('[data-point]');if(!b)return;const {error}=await db.from('collection_points').update({active:false}).eq('id',b.dataset.point);if(error){toast('Não foi possível desativar o ponto.');return;}toast('Ponto desativado.');await loadOrgPoints();await refreshPointsExtended();});\n    el('org-point-form')?.addEventListener('submit',async e=>{e.preventDefault();const orgId=el('member-org-select').value;const payload={organization_id:orgId,name:el('member-point-name').value.trim(),city:el('member-point-city').value.trim(),neighborhood:el('member-point-neighborhood').value.trim(),address:el('member-point-address').value.trim(),materials:el('member-point-materials').value.trim(),map_url:el('member-point-url').value.trim()||null,active:true};const {error}=await db.from('collection_points').insert(payload);if(error){setMessage('member-point-message','Não foi possível cadastrar. Verifique sua permissão.',true);return;}e.target.reset();setMessage('member-point-message','Ponto cadastrado.');await loadOrgPoints();await refreshPointsExtended();});\n    el('challenge-list')?.addEventListener('click',async e=>{const b=e.target.closest('[data-challenge]');if(!b)return;if(!currentUser){toast('Entre na sua conta para participar.');openAuth('login');return;}b.disabled=true;
+    el('member-org-select')?.addEventListener('change',loadOrgPoints);
+    el('org-points-list')?.addEventListener('click',async e=>{const b=e.target.closest('[data-point]');if(!b)return;const {error}=await db.from('collection_points').update({active:false}).eq('id',b.dataset.point);if(error){toast('Não foi possível desativar o ponto.');return;}toast('Ponto desativado.');await loadOrgPoints();await refreshPointsExtended();});
+    el('org-point-form')?.addEventListener('submit',async e=>{e.preventDefault();const orgId=el('member-org-select').value;const payload={organization_id:orgId,name:el('member-point-name').value.trim(),city:el('member-point-city').value.trim(),neighborhood:el('member-point-neighborhood').value.trim(),address:el('member-point-address').value.trim(),materials:el('member-point-materials').value.trim(),map_url:el('member-point-url').value.trim()||null,active:true};const {error}=await db.from('collection_points').insert(payload);if(error){setMessage('member-point-message','Não foi possível cadastrar. Verifique sua permissão.',true);return;}e.target.reset();setMessage('member-point-message','Ponto cadastrado.');await loadOrgPoints();await refreshPointsExtended();});
+    el('challenge-list')?.addEventListener('click',async e=>{const b=e.target.closest('[data-challenge]');if(!b)return;if(!currentUser){toast('Entre na sua conta para participar.');openAuth('login');return;}b.disabled=true;
       const {error}=await db.from('challenge_participations').insert({challenge_id:b.dataset.challenge,user_id:currentUser.id,progress:0});
       if(error){toast(error.code==='23505'?'Você já está participando deste desafio.':'Não foi possível participar agora.');b.disabled=false;return;}toast('Inscrição confirmada!');await loadChallenges();
     });
     el('report-close')?.addEventListener('click',()=>show('report-modal',false));
     el('refresh-analytics')?.addEventListener('click',loadAdminExtended);
     el('refresh-reports')?.addEventListener('click',loadReports);
-    el('refresh-participants')?.addEventListener('click',loadChallengeParticipants);\n    el('challenge-participants')?.addEventListener('click',async e=>{const b=e.target.closest('[data-participation]');if(!b)return;b.disabled=true;const now=new Date().toISOString();const upd=await db.from('challenge_participations').update({progress:Number(b.dataset.target),completed_at:now}).eq('id',b.dataset.participation).select('id').single();if(upd.error){toast('Não foi possível concluir o desafio.');b.disabled=false;return;}const award=await db.from('user_reward_ledger').insert({user_id:b.dataset.user,points:Number(b.dataset.points),reason:'Conclusão do desafio: '+b.dataset.title,awarded_by:currentUser.id});if(award.error){await db.from('challenge_participations').update({progress:0,completed_at:null}).eq('id',b.dataset.participation);toast('A premiação falhou; a conclusão foi revertida.');await loadChallengeParticipants();return;}toast('Desafio concluído e pontos creditados!');await loadChallengeParticipants();});
+    el('refresh-participants')?.addEventListener('click',loadChallengeParticipants);
+    el('challenge-participants')?.addEventListener('click',async e=>{const b=e.target.closest('[data-participation]');if(!b)return;b.disabled=true;const now=new Date().toISOString();const upd=await db.from('challenge_participations').update({progress:Number(b.dataset.target),completed_at:now}).eq('id',b.dataset.participation).select('id').single();if(upd.error){toast('Não foi possível concluir o desafio.');b.disabled=false;return;}const award=await db.from('user_reward_ledger').insert({user_id:b.dataset.user,points:Number(b.dataset.points),reason:'Conclusão do desafio: '+b.dataset.title,awarded_by:currentUser.id});if(award.error){await db.from('challenge_participations').update({progress:0,completed_at:null}).eq('id',b.dataset.participation);toast('A premiação falhou; a conclusão foi revertida.');await loadChallengeParticipants();return;}toast('Desafio concluído e pontos creditados!');await loadChallengeParticipants();});
     el('export-csv')?.addEventListener('click',exportAdminCsv);
     el('export-pdf')?.addEventListener('click',exportAdminPdf);
     el('api-docs-btn')?.addEventListener('click',()=>window.open('https://supabase.com/docs/guides/api','_blank','noopener'));
