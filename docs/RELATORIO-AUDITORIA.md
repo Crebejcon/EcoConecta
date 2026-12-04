@@ -1,8 +1,8 @@
 # Relatório de auditoria técnica e preparação comercial — CICLUNE
 
 **Atualização:** 3 de dezembro de 2026  
-**Repositório:** https://github.com/Crebejcon/CICLUNE  
-**Branch desta preparação:** commercial-readiness-20261203  
+**Repositório:** https://github.com/Crebejcon/EcoConecta  
+**Branch desta preparação:** rebrand-ciclune  
 **Projeto Supabase:** ienmjergjkcytnvpfkkj
 
 ## 1. Resumo executivo
@@ -30,7 +30,7 @@ Limitações:
 - Não houve varredura independente completa de todos os históricos, artefatos e segredos do repositório. Não inserir service_role/secret key em frontend ou pacote público.
 
 ## 4. Pontos de coleta
-A consulta atual do banco retornou dois pontos ativos: Ecoponto Municipal e Sesc Paraíso, ambos em Paraíso do Tocantins. O responsável informou que os pontos foram validados. A confirmação independente com cada operador, incluindo materiais, horários e autorização, não foi realizada nesta revisão. Não prometer coleta ou destinação final sem confirmação operacional.
+Consulta SQL de 3 de dezembro de 2026 confirmou **15 pontos ativos**, e os 15 possuem link de localização cadastrado. A consulta confirma registros no banco, não funcionamento atual, horário, materiais aceitos ou autorização de cada operador. Antes de uma operação comercial, confirmar essas informações com os responsáveis pelos locais.
 
 ## 5. Testes e evidências
 - Testes transacionais SQL de RLS, isolamento, autoelevação, registros e operações administrativas documentados como aprovados.
