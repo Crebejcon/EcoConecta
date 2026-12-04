@@ -1,5 +1,7 @@
 # CICLUNE
 
+**Tecnologia que transforma o futuro.**
+
 Plataforma web para apoiar o descarte responsável de resíduos eletrônicos. Permite consultar pontos cadastrados, criar conta, registrar eletrônicos e acompanhar o status dos registros. A área administrativa permite acompanhar solicitações e cadastrar pontos.
 
 ## Tecnologias
