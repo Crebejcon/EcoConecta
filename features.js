@@ -173,6 +173,12 @@
 
   async function initEvents(){
     if(extendedReady)return;extendedReady=true;
+    const menu=el('menu-toggle'),topbar=document.querySelector('.topbar'),nav=el('main-nav');
+    const closeMenu=()=>{topbar?.classList.remove('menu-open');menu?.setAttribute('aria-expanded','false');menu?.setAttribute('aria-label','Abrir menu');};
+    menu?.addEventListener('click',()=>{const opened=topbar?.classList.toggle('menu-open')||false;menu.setAttribute('aria-expanded',String(opened));menu.setAttribute('aria-label',opened?'Fechar menu':'Abrir menu');});
+    nav?.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
+    document.addEventListener('click',e=>{if(topbar?.classList.contains('menu-open')&&!topbar.contains(e.target))closeMenu();});
     el('point-city-filter')?.addEventListener('change',renderFilteredPoints);
     el('point-material-filter')?.addEventListener('change',renderFilteredPoints);
     el('point-search')?.addEventListener('input',renderFilteredPoints);
