@@ -82,6 +82,36 @@
   </div>
   <div class="section-heading solution-plans-heading"><span class="eyebrow">OPERAÇÕES PERSONALIZADAS</span><h2>Planos e estrutura para organizações</h2><p>Conheça as modalidades disponíveis. Recursos e condições comerciais devem ser definidos conforme a necessidade de cada operação.</p></div>
   <div class="plan-grid" id="plan-list"><div class="empty-state">Carregando planos...</div></div>
+  <div class="panel commercial-request-panel" id="commercial-request">
+    <div class="section-heading"><span class="eyebrow">VAMOS CONSTRUIR SUA OPERAÇÃO</span><h2>Solicite uma proposta comercial</h2><p>Conte um pouco sobre sua organização. A equipe CICLUNE poderá avaliar o cenário e preparar uma proposta adequada.</p></div>
+    <form id="commercial-request-form" class="lead-form">
+      <div class="lead-form-grid">
+        <label>Nome da organização<input id="lead-company" required minlength="2" maxlength="160" placeholder="Nome da empresa, prefeitura ou instituição"></label>
+        <label>Tipo de organização<select id="lead-type" required><option value="">Selecione</option><option>Prefeitura ou órgão público</option><option>Cooperativa ou recicladora</option><option>Empresa</option><option>Instituição de ensino</option><option>Associação ou ONG</option><option>Outro</option></select></label>
+        <label>Nome do responsável<input id="lead-contact" required minlength="2" maxlength="120" autocomplete="name"></label>
+        <label>E-mail profissional<input id="lead-email" type="email" required maxlength="254" autocomplete="email"></label>
+        <label>Telefone / WhatsApp<input id="lead-phone" type="tel" maxlength="30" autocomplete="tel" placeholder="(00) 00000-0000"></label>
+        <label>Cidade<input id="lead-city" required minlength="2" maxlength="100"></label>
+        <label>Estado (UF)<input id="lead-state" required minlength="2" maxlength="2" pattern="[A-Za-z]{2}" placeholder="TO"></label>
+        <label>Quantidade de pontos de coleta<input id="lead-points" type="number" min="0" max="50000" value="0" required></label>
+        <label>Volume mensal estimado<select id="lead-volume"><option value="">Ainda não informado</option><option>Até 50 kg</option><option>51 a 200 kg</option><option>201 a 500 kg</option><option>501 kg a 1 tonelada</option><option>Mais de 1 tonelada</option><option>Ainda não estimado</option></select></label>
+        <label>Plano de interesse<select id="lead-plan"><option value="">Quero orientação sobre o melhor plano</option><option value="free">Inicial</option><option value="starter">Essencial</option><option value="pro">Profissional</option><option value="enterprise">Empresarial</option></select></label>
+      </div>
+      <fieldset class="service-options"><legend>O que sua organização precisa?</legend>
+        <label><input type="checkbox" name="lead-services" value="Gestão de pontos de coleta"> Gestão de pontos de coleta</label>
+        <label><input type="checkbox" name="lead-services" value="Gestão de coletas e resíduos"> Gestão de coletas e resíduos</label>
+        <label><input type="checkbox" name="lead-services" value="Painel e relatórios"> Painel e relatórios</label>
+        <label><input type="checkbox" name="lead-services" value="Programa municipal ou corporativo"> Programa municipal ou corporativo</label>
+        <label><input type="checkbox" name="lead-services" value="Integrações e API"> Integrações e API</label>
+        <label><input type="checkbox" name="lead-services" value="Consultoria e implantação"> Consultoria e implantação</label>
+      </fieldset>
+      <label class="lead-details">Descreva sua necessidade<textarea id="lead-details" rows="4" maxlength="2000" placeholder="Conte sobre sua operação, objetivos e o que espera da CICLUNE."></textarea></label>
+      <label class="hidden" aria-hidden="true">Não preencher<input id="lead-website" tabindex="-1" autocomplete="off"></label>
+      <button class="btn btn-primary" type="submit">Enviar solicitação de proposta ↗</button>
+      <p id="commercial-request-message" class="form-message" role="status" aria-live="polite"></p>
+      <p class="muted">Seus dados serão usados somente para analisar e responder a esta solicitação comercial. Consulte nossa <a href="privacidade.html">Política de Privacidade</a>.</p>
+    </form>
+  </div>
   <div class="panel api-panel"><div><span class="eyebrow">INTEGRAÇÃO</span><h3>API e conexões externas</h3><p class="muted">A CICLUNE utiliza a API REST do Supabase com autenticação e políticas de acesso. Integrações privadas devem usar credenciais próprias no servidor — nunca exponha chaves secretas no navegador.</p></div><button class="btn btn-outline" id="api-docs-btn" type="button">Ver documentação da API ↗</button></div>
 </section>
 
@@ -110,6 +140,7 @@
 </section>
 <section class="section admin-section hidden" id="admin-area">
   <div class="section-heading"><span class="eyebrow">ACESSO RESTRITO</span><h2>Painel administrativo</h2><p>Gerencie registros e pontos de coleta cadastrados.</p></div>
+  <div class="panel"><div class="panel-title"><h3>Solicitações comerciais e orçamentos</h3><button class="text-button" id="refresh-commercial-leads">Atualizar</button></div><p class="muted">Acompanhe contatos de empresas e instituições, registre o andamento e informe o valor da proposta.</p><div id="admin-commercial-leads" class="table-wrap"><p class="muted">Carregando solicitações...</p></div></div>
   <div class="panel"><h3>Registros recebidos</h3><div id="admin-records" class="table-wrap">Carregando...</div></div>
   <div class="panel admin-add"><h3>Adicionar ponto de coleta</h3><form id="point-form" class="admin-form">
     <label>Nome<input id="point-name" required maxlength="120"></label><label>Cidade<input id="point-city" required maxlength="80"></label><label>Bairro<input id="point-neighborhood" maxlength="80"></label><label>Endereço<input id="point-address" required maxlength="180"></label><label>Materiais aceitos<input id="point-materials" placeholder="Celulares, pilhas, computadores..." maxlength="250"></label><label>Link de localização (opcional)<input id="point-url" type="url" placeholder="https://maps.google.com/..."></label><label>Organização (opcional)<select id="point-organization"><option value="">CICLUNE geral</option></select></label><button class="btn btn-primary" type="submit">Adicionar ponto</button>
