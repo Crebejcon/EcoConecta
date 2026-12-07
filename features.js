@@ -67,12 +67,33 @@
   async function loadPlans(){
     const {data,error}=await db.from('subscription_plans').select('*').eq('active',true).order('sort_order');
     if(error){el('plan-list').innerHTML='<div class="empty-state">Soluções indisponíveis.</div>';return;}
-    el('plan-list').innerHTML=(data||[]).map(p=>'<article class="plan-card"><span class="eyebrow">CICLUNE PARA ORGANIZAÇÕES</span><h3>'+text(p.name)+'</h3><p>'+text(p.description)+'</p><div class="plan-price">Personalizado</div><ul>'+((p.features||[]).map(v=>'<li>'+text(v)+'</li>').join(''))+'</ul><a class="btn btn-primary plan-contact" href="mailto:?subject='+encodeURIComponent('Solicitação de orçamento — CICLUNE: '+p.name)+'&body='+encodeURIComponent('Olá! Gostaria de receber um orçamento da CICLUNE.\\n\\nPlano de interesse: '+p.name+'\\nOrganização: \\nCidade/UF: \\nQuantidade de pontos de coleta: \\nNecessidades da operação: \\n\\nAguardo contato com mais informações.')+'">Solicitar orçamento ↗</a><p class="muted">Seu aplicativo de e-mail será aberto para preparar a solicitação.</p></article>').join('');
+    el('plan-list').innerHTML=(data||[]).map(p=>'<article class="plan-card"><span class="eyebrow">CICLUNE PARA ORGANIZAÇÕES</span><h3>'+text(p.name)+'</h3><p>'+text(p.description)+'</p><div class="plan-price">Sob proposta</div><ul>'+((p.features||[]).map(v=>'<li>'+text(v)+'</li>').join(''))+'</ul><button type="button" class="btn btn-primary plan-contact" data-plan="'+text(p.code)+'">Solicitar proposta ↗</button><p class="muted">Preencha seus dados para receber uma proposta comercial.</p></article>').join('');
+  }
+  async function loadCommercialLeads(){
+    if(!isAdmin)return;
+    const {data,error}=await db.from('commercial_leads').select('*').order('created_at',{ascending:false}).limit(300);
+    if(error){el('admin-commercial-leads').textContent='Não foi possível carregar as solicitações comerciais.';return;}
+    const statuses=['Novo','Em contato','Proposta enviada','Em negociação','Fechado','Não convertido'];
+    el('admin-commercial-leads').innerHTML=(data||[]).length?'<table><thead><tr><th>Organização / contato</th><th>Tipo e local</th><th>Necessidade</th><th>Recebida</th><th>Andamento e proposta</th></tr></thead><tbody>'+(data||[]).map(r=>'<tr><td><strong>'+text(r.company_name)+'</strong><br>'+text(r.contact_name)+'<br><a href="mailto:'+text(r.email)+'">'+text(r.email)+'</a>'+(r.phone?'<br>'+text(r.phone):'')+'</td><td>'+text(r.organization_type)+'<br>'+text(r.city)+' / '+text(r.state)+'</td><td>Plano: '+text(r.plan_code||'A definir')+'<br>Pontos: '+text(r.collection_points)+'<br>Volume: '+text(r.estimated_volume||'Não informado')+'<br>'+text((r.services||[]).join(', '))+'<br>'+text(r.details||'')+'</td><td>'+datePt(r.created_at)+'</td><td><select data-lead-status="'+text(r.id)+'">'+statuses.map(s=>'<option '+(s===r.status?'selected':'')+'>'+s+'</option>').join('')+'</select><label class="lead-admin-field">Valor proposto (R$)<input data-lead-quote="'+text(r.id)+'" type="number" min="0" step="0.01" value="'+text(r.quoted_amount??'')+'" placeholder="Não definido"></label><label class="lead-admin-field">Observações internas<textarea data-lead-notes="'+text(r.id)+'" rows="2" maxlength="2000">'+text(r.admin_notes||'')+'</textarea></label><button type="button" class="btn btn-primary save-commercial-lead" data-lead-save="'+text(r.id)+'">Salvar atualização</button></td></tr>').join('')+'</tbody></table>':'<p class="muted">Nenhuma solicitação comercial recebida ainda.</p>';
+  }
+  async function saveCommercialLead(id){
+    if(!isAdmin)return;
+    const row=el('admin-commercial-leads').querySelector('[data-lead-save="'+id+'"]')?.closest('tr');
+    if(!row)return;
+    const rawQuote=row.querySelector('[data-lead-quote]')?.value.trim()||'';
+    const quote=rawQuote===''?null:Number(rawQuote);
+    if(quote!==null&&(!Number.isFinite(quote)||quote<0)){toast('Informe um valor de proposta válido.');return;}
+    const status=row.querySelector('[data-lead-status]')?.value;
+    const notes=row.querySelector('[data-lead-notes]')?.value.trim()||'';
+    const {error}=await db.from('commercial_leads').update({status,quoted_amount:quote,admin_notes:notes}).eq('id',id);
+    if(error){toast('Não foi possível salvar a solicitação.');return;}
+    toast('Solicitação comercial atualizada.');
+    await loadCommercialLeads();
   }
   async function loadAnalytics(){
     if(!isAdmin)return;
     const specs=[
-      ['profiles','Usuários'],['electronics','Descartes'],['collection_points','Pontos ativos'],['collection_point_reports','Denúncias pendentes']
+      ['profiles','Usuários'],['electronics','Descartes'],['collection_points','Pontos ativos'],['collection_point_reports','Denúncias pendentes'],['commercial_leads','Orçamentos']
     ];
     const results=await Promise.all(specs.map(([table])=>db.from(table).select('id',{count:'exact',head:true}).match(table==='collection_points'?{active:true}:table==='collection_point_reports'?{status:'Pendente'}:{})));
     el('analytics-grid').innerHTML=specs.map(([table,label],i)=>'<div class="stat-tile"><strong>'+((results[i].error)?'—':Number(results[i].count||0).toLocaleString('pt-BR'))+'</strong><span>'+label+'</span></div>').join('');
@@ -100,7 +121,7 @@
     el('challenge-participants').innerHTML=(data||[]).length?'<table><thead><tr><th>Desafio</th><th>Participante</th><th>Progresso</th><th>Situação</th><th>Ação</th></tr></thead><tbody>'+(data||[]).map(p=>'<tr><td>'+text(p.challenges?.title)+'</td><td>'+text(p.profiles?.full_name||p.profiles?.email)+'</td><td>'+text(p.progress)+' / '+text(p.challenges?.target_count)+'</td><td>'+(p.completed_at?'Concluído':'Em andamento')+'</td><td>'+(p.completed_at?'—':'<button class="text-button complete-challenge" data-participation="'+text(p.id)+'" data-user="'+text(p.user_id)+'" data-target="'+text(p.challenges?.target_count)+'" data-points="'+text(p.challenges?.reward_points)+'" data-title="'+text(p.challenges?.title)+'">Concluir e premiar</button>')+'</td></tr>').join('')+'</tbody></table>':'<p class="muted">Ainda não há participantes inscritos.</p>';
   }
 
-  async function loadAdminExtended(){if(!isAdmin)return;await Promise.all([loadAnalytics(),loadReports(),loadOrganizations(),loadChallengeParticipants()]);}
+  async function loadAdminExtended(){if(!isAdmin)return;await Promise.all([loadAnalytics(),loadReports(),loadOrganizations(),loadChallengeParticipants(),loadCommercialLeads()]);}
   async function exportAdminCsv(){
     if(!isAdmin)return;
     setMessage('export-message','Preparando exportação...');
@@ -180,6 +201,28 @@
     document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
     document.addEventListener('click',e=>{if(topbar?.classList.contains('menu-open')&&!topbar.contains(e.target))closeMenu();});
     el('solutions-signup')?.addEventListener('click',()=>el('signup-open')?.click());
+    el('plan-list')?.addEventListener('click',e=>{const b=e.target.closest('[data-plan]');if(!b)return;const select=el('lead-plan');if(select)select.value=b.dataset.plan;el('commercial-request')?.scrollIntoView({behavior:'smooth',block:'start'});});
+    el('commercial-request-form')?.addEventListener('submit',async e=>{
+      e.preventDefault();
+      if(!db){setMessage('commercial-request-message','O formulário está temporariamente indisponível. Tente novamente mais tarde.',true);return;}
+      if(el('lead-website')?.value.trim())return;
+      const services=[...e.target.querySelectorAll('input[name="lead-services"]:checked')].map(x=>x.value);
+      const payload={
+        company_name:el('lead-company').value.trim(),contact_name:el('lead-contact').value.trim(),
+        email:el('lead-email').value.trim(),phone:el('lead-phone').value.trim()||null,
+        organization_type:el('lead-type').value,city:el('lead-city').value.trim(),
+        state:el('lead-state').value.trim().toUpperCase(),collection_points:Number(el('lead-points').value||0),
+        estimated_volume:el('lead-volume').value||null,services,plan_code:el('lead-plan').value||null,
+        details:el('lead-details').value.trim()||null
+      };
+      const submit=e.target.querySelector('button[type="submit"]');submit.disabled=true;setMessage('commercial-request-message','Enviando sua solicitação...');
+      const {error}=await db.from('commercial_leads').insert(payload);
+      submit.disabled=false;
+      if(error){setMessage('commercial-request-message','Não foi possível enviar agora. Confira os campos e tente novamente.',true);return;}
+      e.target.reset();setMessage('commercial-request-message','Solicitação recebida! Nossa equipe poderá analisar suas necessidades e entrar em contato.');toast('Solicitação comercial enviada.');
+    });
+    el('refresh-commercial-leads')?.addEventListener('click',loadCommercialLeads);
+    el('admin-commercial-leads')?.addEventListener('click',e=>{const b=e.target.closest('[data-lead-save]');if(b)saveCommercialLead(b.dataset.leadSave);});
     el('point-city-filter')?.addEventListener('change',renderFilteredPoints);
     el('point-material-filter')?.addEventListener('change',renderFilteredPoints);
     el('point-search')?.addEventListener('input',renderFilteredPoints);
