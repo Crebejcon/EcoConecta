@@ -80,3 +80,22 @@ footer{background:#071b12}
 .solution-card .btn{margin-top:auto}
 .solution-plans-heading{margin:0 auto 28px}
 @media(max-width:650px){.solution-grid{grid-template-columns:1fr;margin-bottom:42px}.solution-card{padding:22px}.solution-card>p{min-height:0}}
+
+/* Commercial lead capture and CRM */
+.commercial-request-panel{max-width:1100px;margin:42px auto 0;padding:clamp(20px,4vw,42px)}
+.commercial-request-panel .section-heading{margin-bottom:24px}
+.lead-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.lead-form label{display:block;color:var(--muted);font-size:12px;margin:12px 0}
+.lead-form input:not([type=checkbox]),.lead-form select,.lead-form textarea,.lead-admin-field input,.lead-admin-field textarea{width:100%;margin-top:6px;background:#081b17;border:1px solid #2c4c40;border-radius:8px;padding:12px;color:var(--text);font:14px 'DM Sans';outline:none}
+.lead-form input:focus,.lead-form select:focus,.lead-form textarea:focus,.lead-admin-field input:focus,.lead-admin-field textarea:focus{border-color:var(--green)}
+.service-options{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:16px 0}
+.service-options legend{color:var(--green);font-size:12px;font-weight:700;padding:0 6px}
+.service-options label{display:inline-flex;align-items:center;gap:8px;margin:8px 18px 8px 0;color:var(--text)}
+.service-options input[type=checkbox]{accent-color:var(--green);width:16px;height:16px}
+.lead-details{display:block}
+.lead-form>.btn{margin-top:8px}
+.lead-admin-field{display:block;min-width:150px;margin:8px 0;font-size:11px;color:var(--muted)}
+.lead-admin-field textarea{min-width:180px}
+.save-commercial-lead{padding:8px 11px;font-size:11px;white-space:nowrap}
+.plan-contact{font:700 13px 'DM Sans'}
+@media(max-width:560px){.lead-form-grid{grid-template-columns:1fr}.commercial-request-panel{padding:20px 16px}.service-options label{display:flex;margin:10px 0}.lead-form>.btn{width:100%}}
