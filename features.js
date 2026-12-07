@@ -64,10 +64,16 @@
     if(error){el('partner-list').innerHTML='<p class="muted">Parceiros indisponíveis no momento.</p>';return;}
     el('partner-list').innerHTML=(data||[]).length?(data||[]).map(p=>{const url=safeHttpUrl(p.website_url);return '<div class="partner-item"><strong>'+text(p.name)+'</strong><span class="muted">'+text([p.category,p.city].filter(Boolean).join(' · '))+'</span><p class="muted">'+text(p.description||'Parceiro da rede de sustentabilidade.')+'</p>'+(url?'<a href="'+text(url)+'" target="_blank" rel="noopener noreferrer">Acessar site ↗</a>':'')+'</div>';}).join(''):'<p class="muted">A rede de parceiros será divulgada em breve.</p>';
   }
+  const CICLUNE_PIX_KEY='09745533106';
   async function loadPlans(){
     const {data,error}=await db.from('subscription_plans').select('*').eq('active',true).order('sort_order');
     if(error){el('plan-list').innerHTML='<div class="empty-state">Soluções indisponíveis.</div>';return;}
-    el('plan-list').innerHTML=(data||[]).map(p=>'<article class="plan-card"><span class="eyebrow">CICLUNE PARA ORGANIZAÇÕES</span><h3>'+text(p.name)+'</h3><p>'+text(p.description)+'</p><div class="plan-price">Sob proposta</div><ul>'+((p.features||[]).map(v=>'<li>'+text(v)+'</li>').join(''))+'</ul><button type="button" class="btn btn-primary plan-contact" data-plan="'+text(p.code)+'">Solicitar proposta ↗</button><p class="muted">Preencha seus dados para receber uma proposta comercial.</p></article>').join('');
+    el('plan-list').innerHTML=(data||[]).map(p=>{
+      const monthly=Number(p.monthly_price||0);
+      const price=monthly===0?'Gratuito':monthly.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})+' / mês';
+      const pix=monthly>0?'<div class="plan-payment"><span class="eyebrow">PAGAMENTO VIA PIX</span><strong>Chave Pix: '+CICLUNE_PIX_KEY+'</strong><button type="button" class="btn btn-secondary copy-pix" data-copy-pix="'+CICLUNE_PIX_KEY+'">Copiar chave Pix</button><p class="muted">Transfira o valor mensal do plano. A confirmação do pagamento e a ativação são feitas manualmente após conferência.</p></div>':'';
+      return '<article class="plan-card"><span class="eyebrow">CICLUNE PARA ORGANIZAÇÕES</span><h3>'+text(p.name)+'</h3><p>'+text(p.description)+'</p><div class="plan-price">'+price+'</div><ul>'+((p.features||[]).map(v=>'<li>'+text(v)+'</li>').join(''))+'</ul>'+pix+'<button type="button" class="btn btn-primary plan-contact" data-plan="'+text(p.code)+'">Solicitar proposta ↗</button><p class="muted">Preencha seus dados para receber uma proposta comercial.</p></article>';
+    }).join('');
   }
   async function loadCommercialLeads(){
     if(!isAdmin)return;
@@ -201,7 +207,11 @@
     document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
     document.addEventListener('click',e=>{if(topbar?.classList.contains('menu-open')&&!topbar.contains(e.target))closeMenu();});
     el('solutions-signup')?.addEventListener('click',()=>el('signup-open')?.click());
-    el('plan-list')?.addEventListener('click',e=>{const b=e.target.closest('[data-plan]');if(!b)return;const select=el('lead-plan');if(select)select.value=b.dataset.plan;el('commercial-request')?.scrollIntoView({behavior:'smooth',block:'start'});});
+    el('plan-list')?.addEventListener('click',async e=>{
+      const pix=e.target.closest('[data-copy-pix]');
+      if(pix){try{await navigator.clipboard.writeText(pix.dataset.copyPix);toast('Chave Pix copiada!');}catch{toast('Não foi possível copiar automaticamente. Selecione a chave Pix exibida no plano.');}return;}
+      const b=e.target.closest('[data-plan]');if(!b)return;const select=el('lead-plan');if(select)select.value=b.dataset.plan;el('commercial-request')?.scrollIntoView({behavior:'smooth',block:'start'});
+    });
     el('commercial-request-form')?.addEventListener('submit',async e=>{
       e.preventDefault();
       if(!db){setMessage('commercial-request-message','O formulário está temporariamente indisponível. Tente novamente mais tarde.',true);return;}
