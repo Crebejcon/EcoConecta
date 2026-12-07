@@ -67,7 +67,7 @@
   async function loadPlans(){
     const {data,error}=await db.from('subscription_plans').select('*').eq('active',true).order('sort_order');
     if(error){el('plan-list').innerHTML='<div class="empty-state">Soluções indisponíveis.</div>';return;}
-    el('plan-list').innerHTML=(data||[]).map(p=>'<article class="plan-card"><span class="eyebrow">CICLUNE PARA ORGANIZAÇÕES</span><h3>'+text(p.name)+'</h3><p>'+text(p.description)+'</p><div class="plan-price">Sob consulta</div><ul>'+((p.features||[]).map(v=>'<li>'+text(v)+'</li>').join(''))+'</ul><span class="plan-contact">Disponível sob consulta</span></article>').join('');
+    el('plan-list').innerHTML=(data||[]).map(p=>'<article class="plan-card"><span class="eyebrow">CICLUNE PARA ORGANIZAÇÕES</span><h3>'+text(p.name)+'</h3><p>'+text(p.description)+'</p><div class="plan-price">Personalizado</div><ul>'+((p.features||[]).map(v=>'<li>'+text(v)+'</li>').join(''))+'</ul><a class="btn btn-primary plan-contact" href="mailto:?subject='+encodeURIComponent('Solicitação de orçamento — CICLUNE: '+p.name)+'&body='+encodeURIComponent('Olá! Gostaria de receber um orçamento da CICLUNE.\\n\\nPlano de interesse: '+p.name+'\\nOrganização: \\nCidade/UF: \\nQuantidade de pontos de coleta: \\nNecessidades da operação: \\n\\nAguardo contato com mais informações.')+'">Solicitar orçamento ↗</a><p class="muted">Seu aplicativo de e-mail será aberto para preparar a solicitação.</p></article>').join('');
   }
   async function loadAnalytics(){
     if(!isAdmin)return;
