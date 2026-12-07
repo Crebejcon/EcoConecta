@@ -99,3 +99,9 @@ footer{background:#071b12}
 .save-commercial-lead{padding:8px 11px;font-size:11px;white-space:nowrap}
 .plan-contact{font:700 13px 'DM Sans'}
 @media(max-width:560px){.lead-form-grid{grid-template-columns:1fr}.commercial-request-panel{padding:20px 16px}.service-options label{display:flex;margin:10px 0}.lead-form>.btn{width:100%}}
+
+/* Public Pix checkout instructions */
+.plan-payment{display:flex;flex-direction:column;align-items:flex-start;gap:9px;margin:18px 0;padding:15px;border:1px solid var(--line);border-radius:10px;background:rgba(8,27,23,.55)}
+.plan-payment strong{font-size:13px;overflow-wrap:anywhere}
+.plan-payment .muted{font-size:11px;line-height:1.5;margin:0}
+.copy-pix{padding:9px 13px;font-size:12px}
