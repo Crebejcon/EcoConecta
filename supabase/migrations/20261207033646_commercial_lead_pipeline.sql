@@ -19,8 +19,11 @@ create table if not exists public.commercial_leads (
   updated_at timestamptz not null default now()
 );
 alter table public.commercial_leads enable row level security;
+drop policy if exists "public can submit commercial leads" on public.commercial_leads;
 create policy "public can submit commercial leads" on public.commercial_leads for insert to anon, authenticated with check (char_length(btrim(company_name)) between 2 and 160 and char_length(btrim(contact_name)) between 2 and 120 and char_length(btrim(city)) between 2 and 100 and char_length(btrim(state)) = 2);
+drop policy if exists "admins read commercial leads" on public.commercial_leads;
 create policy "admins read commercial leads" on public.commercial_leads for select to authenticated using ((select private.is_admin()));
+drop policy if exists "admins update commercial leads" on public.commercial_leads;
 create policy "admins update commercial leads" on public.commercial_leads for update to authenticated using ((select private.is_admin())) with check ((select private.is_admin()));
 revoke all on public.commercial_leads from anon, authenticated;
 grant insert on public.commercial_leads to anon, authenticated;
