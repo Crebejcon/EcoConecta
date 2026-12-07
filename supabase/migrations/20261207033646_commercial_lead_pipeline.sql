@@ -2,7 +2,7 @@ create table if not exists public.commercial_leads (
   id uuid primary key default gen_random_uuid(),
   company_name text not null check (char_length(btrim(company_name)) between 2 and 160),
   contact_name text not null check (char_length(btrim(contact_name)) between 2 and 120),
-  email text not null check (char_length(email) between 5 and 254 and email ~* '^[^@[:space:]]+@[^@[:space:]]+\\.[^@[:space:]]+$'),
+  email text not null check (char_length(email) between 5 and 254 and email ~* '^[^@[:space:]]+@[^@[:space:]]+[.][^@[:space:]]+$'),
   phone text check (phone is null or char_length(phone) between 7 and 30),
   organization_type text not null check (organization_type in ('Prefeitura ou órgão público','Cooperativa ou recicladora','Empresa','Instituição de ensino','Associação ou ONG','Outro')),
   city text not null check (char_length(btrim(city)) between 2 and 100),
